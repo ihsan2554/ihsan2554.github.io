@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<!-- Portfolio template: fork & customize, see README.md -->
+<html lang="en" class="scroll-smooth scroll-pt-16">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ihsan Maulana, Web Developer in Bogor. HTML, CSS, JavaScript, PHP and Python." />
+  <meta name="author" content="Ihsan Maulana" />
+  <meta property="og:title" content="Ihsan Maulana | Web Developer" />
+  <meta property="og:description" content="Ihsan Maulana, Web Developer in Bogor. HTML, CSS, JavaScript, PHP and Python." />
+  <meta property="og:type" content="website" />
+  <title>Ihsan Maulana | Web Developer</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='80' fill='%2310b981'>IM</text></svg>" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            surface: '#0a0f1a',
+            card: '#111827',
+            accent: '#10b981',
+            accent2: '#06b6d4',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+
+    .nav-link {
+      position: relative;
+      color: #9ca3af;
+      transition: color 0.3s ease;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, #10b981, #06b6d4);
+      bottom: -4px;
+      left: 0;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s cubic-bezier(.4,0,.2,1);
+    }
+    .nav-link:hover, .nav-link:focus, .nav-link.active {
+      color: #10b981;
+      outline: none;
+    }
+    .nav-link:hover::after, .nav-link:focus::after, .nav-link.active::after {
+      transform: scaleX(1);
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #10b981, #06b6d4, #3b82f6);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradientShift 4s ease infinite;
+    }
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .hero-glow {
+      background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(16,185,129,0.15), transparent);
+    }
+
+    .float-animation {
+      animation: floatUpDown 5s ease-in-out infinite;
+    }
+    @keyframes floatUpDown {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .card-hover {
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px -12px rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.4);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #10b981, #059669);
+      transition: all 0.3s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(16, 185, 129, 0.25);
+    }
+
+    .skill-pill {
+      transition: all 0.25s ease;
+    }
+    .skill-pill:hover {
+      transform: translateY(-3px);
+      border-color: rgba(16, 185, 129, 0.5);
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    /* Latar seragam: satu grid di body + cahaya lembut di tiap section */
+    section { position: relative; isolation: isolate; }
+    section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 45% 40% at 10% 30%, rgba(16,185,129,0.035), transparent 70%),
+        radial-gradient(ellipse 45% 40% at 90% 70%, rgba(6,182,212,0.035), transparent 70%);
+    }
+    .skill-pill { background: rgba(17, 24, 39, 0.75); }
+
+    /* Transisi saat scroll: memakai translate agar efek hover tetap jalan */
+    .reveal {
+      opacity: 0;
+      translate: 0 32px;
+      transition:
+        opacity 0.8s ease var(--d, 0ms),
+        translate 0.8s cubic-bezier(.22,1,.36,1) var(--d, 0ms),
+        transform 0.35s cubic-bezier(.22,1,.36,1),
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
+    }
+    .reveal.visible { opacity: 1; translate: 0 0; }
+    .grid > .reveal:nth-child(2n) { --d: 150ms; }
+
+    /* Garis progres scroll di bawah navbar */
+    @supports (animation-timeline: scroll()) {
+      nav::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: -1px;
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(90deg, #10b981, #06b6d4, #3b82f6);
+        transform-origin: left;
+        animation: scrollProgress linear;
+        animation-timeline: scroll();
+      }
+      @keyframes scrollProgress { from { transform: scaleX(0); } }
+    }
+
+    /* Menu mobile dan popup sertifikat */
+    #mobile-menu:not(.hidden) { animation: menuIn 0.3s ease; }
+    @keyframes menuIn { from { opacity: 0; transform: translateY(-8px); } }
+    .cert-modal.open .cert-modal__backdrop { animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity: 0; } }
+
+    body {
+      background-image:
+        linear-gradient(rgba(16,185,129,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(16,185,129,0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    .timeline-line {
+      background: linear-gradient(180deg, #10b981, #06b6d4, transparent);
+    }
+
+    /* Kartu proyek */
+    .project-card { display: flex; flex-direction: column; }
+    .project-shot {
+      width: 100%;
+      aspect-ratio: 1366 / 681; /* memotong bar browser di atas screenshot */
+      overflow: hidden;
+      border-radius: 0.75rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: #0c1222;
+      margin-bottom: 1.25rem;
+      transition: border-color 0.3s ease;
+    }
+    .project-shot img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: bottom;
+      transition: transform 0.6s cubic-bezier(.22,1,.36,1);
+    }
+    .project-card:hover .project-shot { border-color: rgba(16, 185, 129, 0.4); }
+    .project-card:hover .project-shot img { transform: scale(1.04); }
+    .project-tag {
+      font-size: 0.75rem;
+      color: #d1d5db;
+      background: rgba(31, 41, 55, 0.7);
+      border: 1px solid rgba(75, 85, 99, 0.5);
+      border-radius: 0.375rem;
+      padding: 0.25rem 0.625rem;
+    }
+    .project-link {
+      margin-top: auto;
+      padding-top: 0.875rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #10b981;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.25s ease;
+    }
+    .project-link i { transition: transform 0.25s ease; }
+    .project-link:hover { color: #06b6d4; }
+    .project-link:hover i { transform: translateX(5px); }
+    .project-link:focus-visible { outline: 2px solid #10b981; outline-offset: 4px; }
+
+    .featured-card {
+      border: 2px solid rgba(16, 185, 129, 0.25);
+      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.08);
+    }
+
+    /* Kartu nama gantungan (hero) */
+    .lanyard { position: relative; display: flex; justify-content: center; }
+    .lanyard-swing {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: top center;
+      cursor: grab;
+      touch-action: pan-y;
+      user-select: none;
+      will-change: transform; /* digerakkan GPU supaya halus */
+      backface-visibility: hidden;
+    }
+    .idcard .gradient-text { animation: none; } /* hindari gambar ulang tiap frame */
+    .lanyard-swing.dragging { cursor: grabbing; }
+    .lanyard-strap {
+      width: 30px;
+      height: 90px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      overflow: hidden;
+      padding-bottom: 8px;
+      background: linear-gradient(90deg, #064e3b, #047857 50%, #064e3b);
+      border-inline: 1px solid rgba(16, 185, 129, 0.55);
+      -webkit-mask-image: linear-gradient(transparent, #000 60%);
+      mask-image: linear-gradient(transparent, #000 60%);
+    }
+    .lanyard-strap span {
+      writing-mode: vertical-rl;
+      white-space: nowrap;
+      font: 500 10px 'JetBrains Mono', monospace;
+      letter-spacing: 0.2em;
+      color: #d1fae5;
+    }
+    @media (min-width: 768px) {
+      .lanyard-strap { height: 190px; -webkit-mask-image: none; mask-image: none; }
+    }
+    .lanyard-clip {
+      position: relative;
+      z-index: 1;
+      width: 16px;
+      height: 34px;
+      margin-bottom: -20px;
+      border-radius: 3px 3px 9px 9px;
+      background: linear-gradient(90deg, #6b7280, #f3f4f6 45%, #6b7280);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
+    }
+    .lanyard-clip::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: -10px;
+      width: 36px;
+      height: 9px;
+      border-radius: 3px;
+      background: linear-gradient(180deg, #e5e7eb, #6b7280);
+    }
+    .idcard {
+      width: 260px;
+      padding: 14px 16px 16px;
+      text-align: center;
+      border-radius: 18px;
+      border: 2px solid rgba(16, 185, 129, 0.3);
+      background: linear-gradient(160deg, #162033 0%, #111827 55%, #0c1222 100%);
+      box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.7), 0 0 40px -12px rgba(16, 185, 129, 0.18);
+    }
+    .idcard-slot {
+      width: 46px;
+      height: 10px;
+      margin: 0 auto 12px;
+      border-radius: 9999px;
+      background: #0a0f1a;
+      border: 1px solid #374151;
+    }
+    .idcard-photo {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      background: linear-gradient(160deg, rgba(16, 185, 129, 0.18), rgba(6, 182, 212, 0.08));
+    }
+    .idcard-photo img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      pointer-events: none;
+    }
+    .idcard-foot {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font: 400 11px 'JetBrains Mono', monospace;
+      color: #9ca3af;
+    }
+
+    /* Popup sertifikat */
+    .cert-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .cert-modal.open { display: flex; }
+    .cert-modal__backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(5, 8, 15, 0.88);
+      backdrop-filter: blur(6px);
+    }
+    .cert-modal__content {
+      position: relative;
+      margin: 0;
+      max-width: min(960px, 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      animation: certPop 0.25s ease;
+    }
+    .cert-modal__content img {
+      max-width: 100%;
+      max-height: calc(100vh - 9rem);
+      object-fit: contain;
+      background: #fff;
+      border-radius: 0.75rem;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    }
+    .cert-modal__close {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      z-index: 1;
+      width: 40px;
+      height: 40px;
+      border-radius: 9999px;
+      background: #111827;
+      border: 1px solid #374151;
+      color: #e5e7eb;
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .cert-modal__close:hover { border-color: #10b981; color: #10b981; }
+    @keyframes certPop {
+      from { opacity: 0; transform: scale(0.96); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    /* Section Contact */
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+      padding: 0.75rem;
+      border-radius: 0.75rem;
+      border: 1px solid rgba(75, 85, 99, 0.35);
+      background: rgba(10, 15, 26, 0.55);
+      transition: border-color 0.25s ease, background-color 0.25s ease, translate 0.25s ease;
+    }
+    a.contact-row:hover { border-color: rgba(16, 185, 129, 0.5); background: rgba(16, 185, 129, 0.08); translate: 4px 0; }
+    a.contact-row:focus-visible { outline: 2px solid #10b981; outline-offset: 2px; }
+    .contact-icon {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0.5rem;
+      background: rgba(16, 185, 129, 0.1);
+      color: #10b981;
+    }
+    .field {
+      display: block;
+      width: 100%;
+      padding: 0.75rem 1rem 0.75rem 2.75rem;
+      border-radius: 0.75rem;
+      border: 1px solid #374151;
+      background: rgba(10, 15, 26, 0.7);
+      color: #f3f4f6;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .field::placeholder { color: #6b7280; }
+    .field:hover { border-color: #4b5563; }
+    .field:focus { outline: none; border-color: #10b981; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15); }
+    .field-icon {
+      position: absolute;
+      left: 1rem;
+      top: 1.1rem;
+      font-size: 0.875rem;
+      color: #6b7280;
+      pointer-events: none;
+      transition: color 0.25s ease;
+    }
+    .field:focus ~ .field-icon { color: #10b981; }
+    /* ikon dibuat lewat CSS karena main.js mengganti isi tombol saat mengirim */
+    #contact-form button[type="submit"]:not(:disabled)::after {
+      content: '\f1d8';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      margin-left: 0.6rem;
+    }
+
+    /* Kartu sertifikat: seluruh kartu bisa diklik lewat link "View certificate" */
+    .cert-card { position: relative; }
+    .cert-shot { aspect-ratio: 1500 / 844; }
+    .cert-shot img { object-position: center; }
+    .cert-card .project-link::after { content: ''; position: absolute; inset: 0; border-radius: 1rem; }
+    .cert-card .project-link:focus-visible { outline: none; }
+    .cert-card .project-link:focus-visible::after { outline: 2px solid #10b981; outline-offset: 2px; }
+  </style>
+</head>
+<body class="bg-surface text-gray-100 antialiased">
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-lg border-b border-gray-800/50">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#home" class="text-xl font-bold gradient-text">Ihsan Maulana</a>
+
+      <div class="hidden lg:flex items-center gap-8">
+        <a href="#home" class="nav-link active" data-link="home">Home</a>
+        <a href="#about" class="nav-link" data-link="about">About</a>
+        <a href="#education" class="nav-link" data-link="education">Education</a>
+        <a href="#skills" class="nav-link" data-link="skills">Skills</a>
+        <a href="#experience" class="nav-link" data-link="experience">Experience</a>
+        <a href="#projects" class="nav-link" data-link="projects">Projects</a>
+        <a href="#certificates" class="nav-link" data-link="certificates">Certificates</a>
+        <a href="#contact" class="nav-link" data-link="contact">Contact</a>
+      </div>
+
+      <button id="menu-btn" class="lg:hidden text-gray-300 hover:text-accent text-xl" aria-label="Toggle menu">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-gray-800/50 bg-surface/95 backdrop-blur-lg">
+      <div class="flex flex-col px-6 py-4 gap-4">
+        <a href="#home" class="nav-link" data-link="home">Home</a>
+        <a href="#about" class="nav-link" data-link="about">About</a>
+        <a href="#education" class="nav-link" data-link="education">Education</a>
+        <a href="#skills" class="nav-link" data-link="skills">Skills</a>
+        <a href="#experience" class="nav-link" data-link="experience">Experience</a>
+        <a href="#projects" class="nav-link" data-link="projects">Projects</a>
+        <a href="#certificates" class="nav-link" data-link="certificates">Certificates</a>
+        <a href="#contact" class="nav-link" data-link="contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section id="home" class="relative overflow-hidden min-h-screen flex items-center pt-20">
+    <div class="max-w-6xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-12 items-center md:self-stretch">
+      <div class="reveal">
+        <p class="text-accent font-mono text-sm mb-4 tracking-wider uppercase">Bogor · Web</p>
+        <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-4">
+          Ihsan<br />
+          <span class="gradient-text">Maulana</span>
+        </h1>
+        <p class="text-xl md:text-2xl text-gray-400 mb-2">
+          <span class="text-white font-semibold">Web Developer</span>
+        </p>
+        <p class="text-gray-400 mb-8 max-w-lg">
+          HTML, CSS, JavaScript, PHP, Python. Responsive, efficient and maintainable web apps.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="#projects" class="btn-primary text-white px-6 py-3 rounded-lg font-semibold inline-flex items-center gap-2">
+            Projects
+          </a>
+          <a href="#contact" class="border border-gray-700 hover:border-accent text-gray-300 hover:text-accent px-6 py-3 rounded-lg font-semibold transition-all inline-flex items-center gap-2">
+            Contact
+          </a>
+        </div>
+        <div class="flex gap-5 mt-10">
+          <a href="https://github.com/ihsan2554" target="_blank" rel="noopener" class="text-gray-400 hover:text-accent text-xl transition-colors" aria-label="GitHub">
+            <i class="fab fa-github"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/ihsan25" target="_blank" rel="noopener" class="text-gray-400 hover:text-accent text-xl transition-colors" aria-label="LinkedIn">
+            <i class="fab fa-linkedin"></i>
+          </a>
+          <a href="#contact" class="text-gray-400 hover:text-accent text-xl transition-colors" aria-label="Contact">
+            <i class="fas fa-envelope"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="lanyard reveal md:self-start md:-mt-40">
+        <div id="idcard" class="lanyard-swing">
+          <div class="lanyard-strap" aria-hidden="true"><span>IHSAN MAULANA • WEB DEVELOPER</span></div>
+          <div class="lanyard-clip" aria-hidden="true"></div>
+          <div class="idcard">
+            <div class="idcard-slot"></div>
+            <div class="flex justify-between mb-3 text-xs font-mono">
+              <span class="text-accent">Portfolio</span>
+              <span class="text-gray-400">2026</span>
+            </div>
+            <div class="idcard-photo">
+              <span class="gradient-text text-6xl font-extrabold">IM</span>
+              <!-- Simpan foto kamu di images/foto.jpg -->
+              <img src="images/foto1.jpeg" alt="Foto Ihsan Maulana" draggable="false" onerror="this.remove()" />
+            </div>
+            <p class="text-lg font-extrabold mt-3">Ihsan <span class="gradient-text">Maulana</span></p>
+            <p class="text-sm text-gray-400">Web Developer</p>
+            <div class="idcard-foot">
+              <span><i class="fas fa-location-dot text-accent"></i> Bogor, ID</span>
+              <span><i class="fab fa-github text-accent"></i> ihsan2554</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="py-16">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-10 reveal">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">About <span class="gradient-text">Me</span></h2>
+        <div class="w-20 h-1 bg-gradient-to-r from-accent to-accent2 mx-auto rounded-full"></div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-12 items-center reveal">
+        <div class="space-y-4 text-gray-400 leading-relaxed">
+          <p>
+            Computer Science graduate of Universitas Pakuan Bogor (2026) with a strong understanding of web development, and of designing and building functional, easy-to-use web applications. Skilled in HTML, CSS, JavaScript, PHP (CodeIgniter) and Python, with MySQL for database management.
+          </p>
+          <p>
+            I have internship experience at PT Konsulindo Informatika Perdana, developing a web-based system and designing interface wireframes, and supporting operational needs through migration and validation of client logistics data. My career interest is in Web Developer roles, focusing on reliable and efficient web applications.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div class="bg-card/60 border border-accent/20 rounded-xl p-6 text-center card-hover">
+            <div class="text-3xl font-bold gradient-text">2026</div>
+            <div class="text-gray-400 text-sm mt-1">Graduate</div>
+          </div>
+          <div class="bg-card/60 border border-accent/20 rounded-xl p-6 text-center card-hover">
+            <div class="text-3xl font-bold gradient-text">Web</div>
+            <div class="text-gray-400 text-sm mt-1">Primary focus</div>
+          </div>
+          <div class="bg-card/60 border border-accent/20 rounded-xl p-6 text-center card-hover">
+            <div class="text-3xl font-bold gradient-text">Bogor</div>
+            <div class="text-gray-400 text-sm mt-1">Based in</div>
+          </div>
+          <div class="bg-card/60 border border-accent/20 rounded-xl p-6 text-center card-hover">
+            <div class="text-3xl font-bold gradient-text">3.35</div>
+            <div class="text-gray-400 text-sm mt-1">GPA</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <!-- Education -->
+  <section id="education" class="py-16">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-10 reveal">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">My <span class="gradient-text">Education</span></h2>
+        <div class="w-20 h-1 bg-gradient-to-r from-accent to-accent2 mx-auto rounded-full"></div>
+        <p class="text-gray-400 mt-4 max-w-2xl mx-auto">My academic background.</p>
+      </div>
+
+      <!-- Pendidikan utama -->
+      <article class="bg-card featured-card rounded-2xl p-6 card-hover reveal">
+        <div class="flex items-center justify-between gap-3 mb-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 shrink-0 rounded-lg bg-accent/10 flex items-center justify-center">
+              <i class="fas fa-graduation-cap text-accent"></i>
+            </div>
+            <h3 class="text-lg font-bold">Bachelor of Science in Computer Science</h3>
+          </div>
+          <span class="shrink-0 text-xs font-semibold text-accent bg-accent/10 px-2 py-1 rounded-full">GPA 3.35 / 4.00</span>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="space-y-1">
+            <p class="text-accent text-sm font-medium">Universitas Pakuan Bogor</p>
+            <p class="text-accent font-mono text-sm">Sep 2022 - Jul 2026</p>
+            <p class="text-gray-400 text-sm">Bogor, Indonesia</p>
+          </div>
+
+          <div class="md:col-span-2">
+            <p class="text-gray-400 text-sm mb-4 leading-relaxed">
+              Focused on web development throughout my studies, covering the design and development of web applications as well as database management.
+            </p>
+            <ul class="text-gray-400 text-sm space-y-2 list-disc list-outside pl-5 mb-4 leading-relaxed">
+              <li>Built web applications using HTML, CSS, JavaScript and PHP</li>
+              <li>Managed databases with MySQL</li>
+            </ul>
+            <div class="flex flex-wrap gap-2">
+              <span class="text-xs bg-gray-800 text-gray-400 px-2 py-1 rounded">Web Technology</span>
+              <span class="text-xs bg-gray-800 text-gray-400 px-2 py-1 rounded">Object-Oriented Programming</span>
+              <span class="text-xs bg-gray-800 text-gray-400 px-2 py-1 rounded">Databases</span>
+              <span class="text-xs bg-gray-800 text-gray-400 px-2 py-1 rounded">Software Engineering</span>
+              <span class="text-xs bg-gray-800 text-gray-400 px-2 py-1 rounded">Software Testing</span>
+              <span class="text-xs bg-gray-800 text-gray-400 px-2 py-1 rounded">System Analysis and Design</span>
+              <span class="text-xs bg-gray-800 text-gray-400 px-2 py-1 rounded">Human-Computer Interaction</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="py-16">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-10 reveal">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Skills & <span class="gradient-text">Tools</span></h2>
+        <div class="w-20 h-1 bg-gradient-to-r from-accent to-accent2 mx-auto rounded-full"></div>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-3 reveal">
+        <span class="skill-pill border border-accent/30 rounded-full px-5 py-2.5 text-sm text-gray-200 flex items-center gap-2">
+          <i class="fab fa-html5 text-orange-500"></i> HTML
+        </span>
+        <span class="skill-pill border border-accent/30 rounded-full px-5 py-2.5 text-sm text-gray-200 flex items-center gap-2">
+          <i class="fab fa-css3-alt text-blue-400"></i> CSS
+        </span>
+        <span class="skill-pill border border-accent/30 rounded-full px-5 py-2.5 text-sm text-gray-200 flex items-center gap-2">
+          <i class="fab fa-js text-yellow-400"></i> JavaScript
+        </span>
+        <span class="skill-pill border border-accent/30 rounded-full px-5 py-2.5 text-sm text-gray-200 flex items-center gap-2">
+          <i class="fas fa-code text-sky-400"></i> jQuery
+        </span>
+        <span class="skill-pill border border-accent/30 rounded-full px-5 py-2.5 text-sm text-gray-200 flex items-center gap-2">
+          <i class="fab fa-react text-cyan-400"></i> React
+        </span>
+        <span class="skill-pill border border-accent/30 rounded-full px-5 py-2.5 text-sm text-gray-200 flex items-center gap-2">
+          <i class="fas fa-chart-line text-pink-400"></i> Chart.js
+        </span>
+        <span class="skill-pill border border-accent/30 rounded-full px-5 py-2.5 text-sm text-gray-200 flex items-center gap-2">
+          <i class="fab fa-php text-indigo-400"></i> PHP
+        </span>
+        <span class="skill-pill border border-accent/30 rounded-full px-5 py-2.5 text-sm text-gray-200 flex items-center gap-2">
+          <i class="fas fa-fire text-orange-500"></i> CodeIgniter
+        </span>
+        <span class="skill-pill border border-accent/30 rounded-full px-5 py-2.5 text-sm text-gray-200 flex items-center gap-2">
+          <i class="fab fa-python text-yellow-300"></i> Python
+        </span>
+        <span class="skill-pill border border-accent/30 rounded-full px-5 py-2.5 text-sm text-gray-200 flex items-center gap-2">
+          <i class="fab fa-node-js text-green-500"></i> Node.js
+        </span>
+        <span class="skill-pill border border-accent/30 rounded-full px-5 py-2.5 text-sm text-gray-200 flex items-center gap-2">
+          <i class="fas fa-plug text-teal-300"></i> REST APIs
+        </span>
+        <span class="skill-pill border border-accent/30 rounded-full px-5 py-2.5 text-sm text-gray-200 flex items-center gap-2">
+          <i class="fas fa-file-code text-gray-400"></i> JSON
+        </span>
+        <span class="skill-pill border border-accent/30 rounded-full px-5 py-2.5 text-sm text-gray-200 flex items-center gap-2">
+          <i class="fas fa-database text-cyan-400"></i> MySQL
+        </span>
+        <span class="skill-pill border border-accent/30 rounded-full px-5 py-2.5 text-sm text-gray-200 flex items-center gap-2">
+          <i class="fab fa-git-alt text-orange-400"></i> Git
+        </span>
+        <span class="skill-pill border border-accent/30 rounded-full px-5 py-2.5 text-sm text-gray-200 flex items-center gap-2">
+          <i class="fab fa-github text-gray-300"></i> GitHub
+        </span>
+        <span class="skill-pill border border-accent/30 rounded-full px-5 py-2.5 text-sm text-gray-200 flex items-center gap-2">
+          <i class="fab fa-figma text-purple-400"></i> Figma
+        </span>
+        <span class="skill-pill border border-accent/30 rounded-full px-5 py-2.5 text-sm text-gray-200 flex items-center gap-2">
+          <i class="fas fa-pen-ruler text-red-400"></i> Balsamiq
+        </span>
+      </div>
+
+      <p class="text-center text-gray-400 text-sm mt-8 reveal">Also: Problem Solving, Teamwork, Time Management, Quick Learner</p>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience" class="py-16">
+    <div class="max-w-4xl mx-auto px-6">
+      <div class="text-center mb-10 reveal">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Work <span class="gradient-text">Experience</span></h2>
+        <div class="w-20 h-1 bg-gradient-to-r from-accent to-accent2 mx-auto rounded-full"></div>
+        <p class="text-gray-400 mt-4 max-w-2xl mx-auto">My internship experience.</p>
+      </div>
+
+      <div class="relative reveal">
+        <div class="absolute left-[7px] md:left-1/2 md:-translate-x-px top-2 bottom-2 w-0.5 timeline-line"></div>
+
+        <div class="space-y-8">
+
+          <article class="relative md:grid md:grid-cols-2 md:gap-8">
+            <div class="md:text-right md:pr-8 mb-2 md:mb-0">
+              <p class="text-accent font-mono text-sm">Aug 2025 - Oct 2025</p>
+              <p class="text-gray-400 text-sm">Internship · 3 months</p>
+            </div>
+            <div class="md:pl-8 relative">
+              <div class="absolute -left-[3px] md:left-0 md:-translate-x-1/2 top-2 w-3 h-3 rounded-full bg-accent border-2 border-surface"></div>
+              <div class="bg-card border border-accent/20 rounded-xl p-6 card-hover ml-6 md:ml-0">
+                <h3 class="text-lg font-bold text-white">IT Intern</h3>
+                <p class="text-accent text-sm mb-3">PT Konsulindo Informatika Perdana</p>
+                <ul class="text-gray-400 text-sm space-y-2 list-disc list-outside pl-5 leading-relaxed">
+                  <li>Contributed to the development of a web-based logistics information system to support client operations</li>
+                  <li>Designed interface wireframes with Balsamiq and Figma, and helped refine the system based on business processes and user roles and responsibilities</li>
+                  <li>Migrated and validated 500+ client logistics records from the legacy system to the new one, including backlog data management</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- Pengalaman berikutnya: salin seluruh blok <article> di atas, tempel di sini, lalu ganti isinya -->
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="py-16">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-10 reveal">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Featured <span class="gradient-text">Projects</span></h2>
+        <div class="w-20 h-1 bg-gradient-to-r from-accent to-accent2 mx-auto rounded-full"></div>
+        <p class="text-gray-400 mt-4">Personal, thesis and internship projects.</p>
+      </div>
+
+      <article class="project-card bg-card featured-card rounded-2xl p-5 card-hover reveal mb-6">
+        <div class="grid md:grid-cols-5 gap-6 items-center">
+          <div class="project-shot md:col-span-3" style="margin-bottom:0">
+            <img src="https://raw.githubusercontent.com/ihsan2554/clientflow-project-management/main/client/public/n2.png" alt="ClientFlow dashboard" loading="lazy" />
+          </div>
+          <div class="md:col-span-2 flex flex-col">
+            <div class="flex items-center justify-between gap-3 mb-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 shrink-0 rounded-lg bg-accent/10 flex items-center justify-center">
+                  <i class="fas fa-users-gear text-accent"></i>
+                </div>
+                <h3 class="text-lg font-bold">ClientFlow</h3>
+              </div>
+              <span class="shrink-0 text-xs font-semibold text-accent bg-accent/10 border border-accent/20 px-2.5 py-1 rounded-full">New · Web</span>
+            </div>
+            <p class="text-gray-400 text-sm mb-4 leading-relaxed">
+              A full-stack web app for agencies and consultancies to manage clients, projects, tasks, teams, invoices and payments in one place.
+            </p>
+            <p class="text-gray-400 text-sm mb-4 leading-relaxed">
+              It includes a dashboard with charts, a drag-and-drop Kanban board, a calendar of due dates and role-based access for Admin, Manager and Member.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-5">
+              <span class="project-tag">React</span>
+              <span class="project-tag">Vite</span>
+              <span class="project-tag">Node.js</span>
+              <span class="project-tag">Express</span>
+              <span class="project-tag">MySQL</span>
+              <span class="project-tag">JWT</span>
+            </div>
+            <a href="https://github.com/ihsan2554/clientflow-project-management" target="_blank" rel="noopener" class="project-link">
+              View on GitHub <i class="fas fa-arrow-right text-xs"></i>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <div class="grid md:grid-cols-2 gap-6">
+
+        <article class="project-card bg-card featured-card rounded-2xl p-5 card-hover reveal">
+          <div class="project-shot">
+            <img src="https://raw.githubusercontent.com/ihsan2554/mart-management-system/main/frontend/public/k2.png" alt="Mart Management System dashboard" loading="lazy" />
+          </div>
+          <div class="flex items-center justify-between gap-3 mb-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 shrink-0 rounded-lg bg-accent/10 flex items-center justify-center">
+                <i class="fas fa-cart-shopping text-accent"></i>
+              </div>
+              <h3 class="text-lg font-bold">Mart Management System</h3>
+            </div>
+            <span class="shrink-0 text-xs font-semibold text-accent bg-accent/10 border border-accent/20 px-2.5 py-1 rounded-full">Featured</span>
+          </div>
+          <p class="text-gray-400 text-sm mb-4 leading-relaxed">
+            Retail management web app with cashier checkout, stock control, supplier purchasing and CSV/PDF reports, with Admin and Employee roles.
+          </p>
+          <div class="flex flex-wrap gap-2 mb-5">
+            <span class="project-tag">React</span>
+            <span class="project-tag">Tailwind CSS</span>
+            <span class="project-tag">PHP</span>
+            <span class="project-tag">MySQL</span>
+            <span class="project-tag">REST API</span>
+          </div>
+          <a href="https://github.com/ihsan2554/mart-management-system" target="_blank" rel="noopener" class="project-link">
+            View on GitHub <i class="fas fa-arrow-right text-xs"></i>
+          </a>
+        </article>
+
+        <article class="project-card bg-card featured-card rounded-2xl p-5 card-hover reveal">
+          <div class="project-shot">
+            <img src="https://raw.githubusercontent.com/ihsan2554/cofee-shop-management/main/uploaded_img/k1.png" alt="Online Cafe Shop home page" loading="lazy" />
+          </div>
+          <div class="flex items-center justify-between gap-3 mb-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 shrink-0 rounded-lg bg-accent/10 flex items-center justify-center">
+                <i class="fas fa-mug-hot text-accent"></i>
+              </div>
+              <h3 class="text-lg font-bold">Online Cafe Shop</h3>
+            </div>
+            <span class="shrink-0 text-xs font-semibold text-accent bg-accent/10 border border-accent/20 px-2.5 py-1 rounded-full">Featured</span>
+          </div>
+          <p class="text-gray-400 text-sm mb-4 leading-relaxed">
+            Online cafe ordering app with cart, checkout and order history. Admin and employees manage products, orders, accounts and messages.
+          </p>
+          <div class="flex flex-wrap gap-2 mb-5">
+            <span class="project-tag">PHP (PDO)</span>
+            <span class="project-tag">MySQL</span>
+            <span class="project-tag">HTML</span>
+            <span class="project-tag">CSS</span>
+            <span class="project-tag">JavaScript</span>
+          </div>
+          <a href="https://github.com/ihsan2554/cofee-shop-management" target="_blank" rel="noopener" class="project-link">
+            View on GitHub <i class="fas fa-arrow-right text-xs"></i>
+          </a>
+        </article>
+
+        <article class="project-card bg-card featured-card rounded-2xl p-5 card-hover reveal">
+          <div class="project-shot">
+            <img src="https://raw.githubusercontent.com/ihsan2554/student-satisfaction/main/ss/ss2.png" alt="Student Satisfaction Monitoring System dashboard" loading="lazy" />
+          </div>
+          <div class="flex items-center justify-between gap-3 mb-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 shrink-0 rounded-lg bg-accent/10 flex items-center justify-center">
+                <i class="fas fa-chart-pie text-accent"></i>
+              </div>
+              <h3 class="text-lg font-bold">Student Satisfaction</h3>
+            </div>
+            <span class="shrink-0 text-xs font-semibold text-accent bg-accent/10 border border-accent/20 px-2.5 py-1 rounded-full">Thesis</span>
+          </div>
+          <p class="text-gray-400 text-sm mb-4 leading-relaxed">
+            Web system that monitors student satisfaction with campus facilities and ranks repair priorities using Random Forest, compared with Decision Tree.
+          </p>
+          <div class="flex flex-wrap gap-2 mb-5">
+            <span class="project-tag">PHP</span>
+            <span class="project-tag">CodeIgniter 3</span>
+            <span class="project-tag">MySQL</span>
+            <span class="project-tag">Random Forest</span>
+            <span class="project-tag">Decision Tree</span>
+          </div>
+          <a href="https://github.com/ihsan2554/student-satisfaction" target="_blank" rel="noopener" class="project-link">
+            View on GitHub <i class="fas fa-arrow-right text-xs"></i>
+          </a>
+        </article>
+
+        <article class="project-card bg-card featured-card rounded-2xl p-5 card-hover reveal">
+          <div class="project-shot">
+            <img src="https://raw.githubusercontent.com/ihsan2554/production-management/main/ss/n1.jpg" alt="Production Management System dashboard" loading="lazy" />
+          </div>
+          <div class="flex items-center justify-between gap-3 mb-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 shrink-0 rounded-lg bg-accent/10 flex items-center justify-center">
+                <i class="fas fa-industry text-accent"></i>
+              </div>
+              <h3 class="text-lg font-bold">Production Management</h3>
+            </div>
+            <span class="shrink-0 text-xs font-semibold text-accent bg-accent/10 border border-accent/20 px-2.5 py-1 rounded-full">Internship</span>
+          </div>
+          <p class="text-gray-400 text-sm mb-4 leading-relaxed">
+            Production planning, monitoring and reporting system. A field practice case study at PT Konsulindo Informatika Perdana, extended from an open-source system.
+          </p>
+          <div class="flex flex-wrap gap-2 mb-5">
+            <span class="project-tag">PHP</span>
+            <span class="project-tag">CodeIgniter 3</span>
+            <span class="project-tag">MySQL</span>
+            <span class="project-tag">Chart.js</span>
+          </div>
+          <a href="https://github.com/ihsan2554/production-management" target="_blank" rel="noopener" class="project-link">
+            View on GitHub <i class="fas fa-arrow-right text-xs"></i>
+          </a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Certificates -->
+  <section id="certificates" class="py-16">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-10 reveal">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">My <span class="gradient-text">Certificates</span></h2>
+        <div class="w-20 h-1 bg-gradient-to-r from-accent to-accent2 mx-auto rounded-full"></div>
+        <p class="text-gray-400 mt-4 max-w-2xl mx-auto">Skill certifications I have earned through MySkill.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <article class="project-card cert-card bg-card featured-card rounded-2xl p-4 card-hover reveal">
+          <!-- ▼▼▼ GANTI NAMA GAMBAR: ubah "k6.jpg" di src dan href ▼▼▼ -->
+          <div class="project-shot cert-shot">
+            <img src="images/k6.jpg" alt="Website &amp; Apps Development certificate" loading="lazy" />
+          </div>
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 shrink-0 rounded-lg bg-accent/10 flex items-center justify-center">
+              <i class="fas fa-layer-group text-accent"></i>
+            </div>
+            <h3 class="text-base font-bold leading-snug">Website &amp; Apps Development</h3>
+          </div>
+          <div class="flex items-center justify-between gap-3 mb-3">
+            <p class="text-sm text-gray-400"><span class="text-accent font-medium">MySkill</span> · <span class="font-mono">Oct 2026</span></p>
+            <span class="shrink-0 text-xs font-semibold text-accent bg-accent/10 border border-accent/20 px-2.5 py-1 rounded-full">Full-Stack</span>
+          </div>
+          <p class="text-gray-400 text-sm mb-4 leading-relaxed">Certification in end-to-end web development, covering both frontend and backend, with Git for version control.</p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="project-tag">Web Development</span>
+            <span class="project-tag">Full-Stack Development</span>
+            <span class="project-tag">Git</span>
+          </div>
+          <div class="mt-auto">
+            <p class="relative z-10 w-fit font-mono text-[11px] text-gray-400 break-all mb-3">Credential ID: MS-20261030-4FZ8hHkLRzO4AR7guXQ0</p>
+            <a href="images/k6.jpg" data-title="Website &amp; Apps Development" target="_blank" rel="noopener" class="cert-link project-link">
+              View certificate <i class="fas fa-arrow-right text-xs"></i>
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card cert-card bg-card featured-card rounded-2xl p-4 card-hover reveal">
+          <!-- ▼▼▼ GANTI NAMA GAMBAR: ubah "k5.jpg" di src dan href ▼▼▼ -->
+          <div class="project-shot cert-shot">
+            <img src="images/k5.jpg" alt="Frontend - React certificate" loading="lazy" />
+          </div>
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 shrink-0 rounded-lg bg-accent/10 flex items-center justify-center">
+              <i class="fab fa-react text-accent"></i>
+            </div>
+            <h3 class="text-base font-bold leading-snug">Frontend - React</h3>
+          </div>
+          <div class="flex items-center justify-between gap-3 mb-3">
+            <p class="text-sm text-gray-400"><span class="text-accent font-medium">MySkill</span> · <span class="font-mono">Oct 2026</span></p>
+            <span class="shrink-0 text-xs font-semibold text-accent bg-accent/10 border border-accent/20 px-2.5 py-1 rounded-full">Frontend</span>
+          </div>
+          <p class="text-gray-400 text-sm mb-4 leading-relaxed">Certification in building modern web interfaces with React.js, covering JavaScript, JSX and web application development.</p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="project-tag">React.js</span>
+            <span class="project-tag">JavaScript</span>
+            <span class="project-tag">JSX</span>
+            <span class="project-tag">Web Application Development</span>
+          </div>
+          <div class="mt-auto">
+            <p class="relative z-10 w-fit font-mono text-[11px] text-gray-400 break-all mb-3">Credential ID: MS-20261021-AWPLPts73143khYPTh7z</p>
+            <a href="images/k5.jpg" data-title="Frontend - React" target="_blank" rel="noopener" class="cert-link project-link">
+              View certificate <i class="fas fa-arrow-right text-xs"></i>
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card cert-card bg-card featured-card rounded-2xl p-4 card-hover reveal">
+          <!-- ▼▼▼ GANTI NAMA GAMBAR: ubah "k4.jpg" di src dan href ▼▼▼ -->
+          <div class="project-shot cert-shot">
+            <img src="images/k4.jpg" alt="Backend - Python (Flask) certificate" loading="lazy" />
+          </div>
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 shrink-0 rounded-lg bg-accent/10 flex items-center justify-center">
+              <i class="fab fa-python text-accent"></i>
+            </div>
+            <h3 class="text-base font-bold leading-snug">Backend - Python (Flask)</h3>
+          </div>
+          <div class="flex items-center justify-between gap-3 mb-3">
+            <p class="text-sm text-gray-400"><span class="text-accent font-medium">MySkill</span> · <span class="font-mono">Sep 2026</span></p>
+            <span class="shrink-0 text-xs font-semibold text-accent bg-accent/10 border border-accent/20 px-2.5 py-1 rounded-full">Backend</span>
+          </div>
+          <p class="text-gray-400 text-sm mb-4 leading-relaxed">Certification in backend development with Python and Flask, including building REST APIs.</p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="project-tag">Flask</span>
+            <span class="project-tag">Python</span>
+            <span class="project-tag">REST APIs</span>
+          </div>
+          <div class="mt-auto">
+            <p class="relative z-10 w-fit font-mono text-[11px] text-gray-400 break-all mb-3">Credential ID: MS-20260917-G3XDVL6gW33V8Z78TeWi</p>
+            <a href="images/k4.jpg" data-title="Backend - Python (Flask)" target="_blank" rel="noopener" class="cert-link project-link">
+              View certificate <i class="fas fa-arrow-right text-xs"></i>
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card cert-card bg-card featured-card rounded-2xl p-4 card-hover reveal">
+          <!-- ▼▼▼ GANTI NAMA GAMBAR: ubah "k3.jpg" di src dan href ▼▼▼ -->
+          <div class="project-shot cert-shot">
+            <img src="images/k3.jpg" alt="Frontend - JavaScript certificate" loading="lazy" />
+          </div>
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 shrink-0 rounded-lg bg-accent/10 flex items-center justify-center">
+              <i class="fab fa-js text-accent"></i>
+            </div>
+            <h3 class="text-base font-bold leading-snug">Frontend - JavaScript</h3>
+          </div>
+          <div class="flex items-center justify-between gap-3 mb-3">
+            <p class="text-sm text-gray-400"><span class="text-accent font-medium">MySkill</span> · <span class="font-mono">Aug 2026</span></p>
+            <span class="shrink-0 text-xs font-semibold text-accent bg-accent/10 border border-accent/20 px-2.5 py-1 rounded-full">Frontend</span>
+          </div>
+          <p class="text-gray-400 text-sm mb-4 leading-relaxed">Certification in JavaScript fundamentals, covering object-oriented programming and working with the DOM.</p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="project-tag">JavaScript</span>
+            <span class="project-tag">Object-Oriented Programming</span>
+            <span class="project-tag">DOM</span>
+          </div>
+          <div class="mt-auto">
+            <p class="relative z-10 w-fit font-mono text-[11px] text-gray-400 break-all mb-3">Credential ID: MS-20260823-UzAj2YmZjmJOyuCZ4yM5</p>
+            <a href="images/k3.jpg" data-title="Frontend - JavaScript" target="_blank" rel="noopener" class="cert-link project-link">
+              View certificate <i class="fas fa-arrow-right text-xs"></i>
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card cert-card bg-card featured-card rounded-2xl p-4 card-hover reveal">
+          <!-- ▼▼▼ GANTI NAMA GAMBAR: ubah "k2.jpg" di src dan href ▼▼▼ -->
+          <div class="project-shot cert-shot">
+            <img src="images/k2.jpg" alt="Frontend - CSS certificate" loading="lazy" />
+          </div>
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 shrink-0 rounded-lg bg-accent/10 flex items-center justify-center">
+              <i class="fab fa-css3-alt text-accent"></i>
+            </div>
+            <h3 class="text-base font-bold leading-snug">Frontend - CSS</h3>
+          </div>
+          <div class="flex items-center justify-between gap-3 mb-3">
+            <p class="text-sm text-gray-400"><span class="text-accent font-medium">MySkill</span> · <span class="font-mono">Aug 2026</span></p>
+            <span class="shrink-0 text-xs font-semibold text-accent bg-accent/10 border border-accent/20 px-2.5 py-1 rounded-full">Frontend</span>
+          </div>
+          <p class="text-gray-400 text-sm mb-4 leading-relaxed">Certification in styling modern websites with CSS, covering web design, responsive layouts and typography.</p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="project-tag">CSS</span>
+            <span class="project-tag">Web Design</span>
+            <span class="project-tag">Responsive Web Design</span>
+            <span class="project-tag">Typography</span>
+          </div>
+          <div class="mt-auto">
+            <p class="relative z-10 w-fit font-mono text-[11px] text-gray-400 break-all mb-3">Credential ID: MS-20260821-IjzZIEJKRosV80BNgkrH</p>
+            <a href="images/k2.jpg" data-title="Frontend - CSS" target="_blank" rel="noopener" class="cert-link project-link">
+              View certificate <i class="fas fa-arrow-right text-xs"></i>
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card cert-card bg-card featured-card rounded-2xl p-4 card-hover reveal">
+          <!-- ▼▼▼ GANTI NAMA GAMBAR: ubah "k1.jpg" di src dan href ▼▼▼ -->
+          <div class="project-shot cert-shot">
+            <img src="images/k1.jpg" alt="Frontend - HTML certificate" loading="lazy" />
+          </div>
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 shrink-0 rounded-lg bg-accent/10 flex items-center justify-center">
+              <i class="fab fa-html5 text-accent"></i>
+            </div>
+            <h3 class="text-base font-bold leading-snug">Frontend - HTML</h3>
+          </div>
+          <div class="flex items-center justify-between gap-3 mb-3">
+            <p class="text-sm text-gray-400"><span class="text-accent font-medium">MySkill</span> · <span class="font-mono">Aug 2026</span></p>
+            <span class="shrink-0 text-xs font-semibold text-accent bg-accent/10 border border-accent/20 px-2.5 py-1 rounded-full">Frontend</span>
+          </div>
+          <p class="text-gray-400 text-sm mb-4 leading-relaxed">Certification in HTML5 fundamentals for building web pages, covering web development and user interface design.</p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="project-tag">HTML5</span>
+            <span class="project-tag">Web Development</span>
+            <span class="project-tag">User Interface Design</span>
+          </div>
+          <div class="mt-auto">
+            <p class="relative z-10 w-fit font-mono text-[11px] text-gray-400 break-all mb-3">Credential ID: MS-20260819-IQuVP5pVR5LmKCiPk32O</p>
+            <a href="images/k1.jpg" data-title="Frontend - HTML" target="_blank" rel="noopener" class="cert-link project-link">
+              View certificate <i class="fas fa-arrow-right text-xs"></i>
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Popup gambar sertifikat (jangan dihapus, taruh tepat di bawah section Certificates) -->
+  <div id="cert-modal" class="cert-modal" role="dialog" aria-modal="true" aria-label="Certificate preview" aria-hidden="true">
+    <div class="cert-modal__backdrop" data-close></div>
+    <button type="button" class="cert-modal__close" data-close aria-label="Close preview">&times;</button>
+    <figure class="cert-modal__content">
+      <img id="cert-modal-img" alt="" />
+      <figcaption id="cert-modal-caption" class="text-gray-300 text-sm"></figcaption>
+    </figure>
+  </div>
+
+  <!-- Contact -->
+  <section id="contact" class="py-16">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="text-center mb-10 reveal">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Get In <span class="gradient-text">Touch</span></h2>
+        <div class="w-20 h-1 bg-gradient-to-r from-accent to-accent2 mx-auto rounded-full"></div>
+        <p class="text-gray-400 mt-4">Send a message.</p>
+      </div>
+
+      <div class="grid md:grid-cols-5 gap-6">
+        <div class="md:col-span-2 bg-card hero-glow featured-card rounded-2xl p-6 reveal flex flex-col">
+          <h3 class="text-xl font-bold mb-2">Let’s <span class="gradient-text">connect</span></h3>
+          <p class="text-gray-400 text-sm leading-relaxed mb-6">
+            Interested in Web Developer roles. Send a message or find me here.
+          </p>
+          <div class="flex flex-col gap-3 my-auto">
+            <a href="mailto:ihsanmaulana2580@gmail.com" class="contact-row">
+              <span class="contact-icon"><i class="fas fa-envelope"></i></span>
+              <span class="min-w-0"><span class="block text-xs text-gray-400">Email</span><span class="block text-sm text-gray-200 break-all">ihsanmaulana2580@gmail.com</span></span>
+              <i class="fas fa-arrow-right text-xs text-accent ml-auto"></i>
+            </a>
+            <a href="https://github.com/ihsan2554" target="_blank" rel="noopener" class="contact-row">
+              <span class="contact-icon"><i class="fab fa-github"></i></span>
+              <span><span class="block text-xs text-gray-400">GitHub</span><span class="block text-sm text-gray-200">ihsan2554</span></span>
+              <i class="fas fa-arrow-right text-xs text-accent ml-auto"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/ihsan25" target="_blank" rel="noopener" class="contact-row">
+              <span class="contact-icon"><i class="fab fa-linkedin-in"></i></span>
+              <span><span class="block text-xs text-gray-400">LinkedIn</span><span class="block text-sm text-gray-200">ihsan25</span></span>
+              <i class="fas fa-arrow-right text-xs text-accent ml-auto"></i>
+            </a>
+            <div class="contact-row">
+              <span class="contact-icon"><i class="fas fa-location-dot"></i></span>
+              <span><span class="block text-xs text-gray-400">Location</span><span class="block text-sm text-gray-200">Bogor, Indonesia</span></span>
+            </div>
+          </div>
+        </div>
+
+        <form id="contact-form" class="md:col-span-3 bg-card featured-card rounded-2xl p-6 reveal flex flex-col gap-4" novalidate>
+          <input type="checkbox" name="botcheck" id="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="name" class="block text-sm text-gray-400 mb-2">Name</label>
+              <div class="relative">
+                <input type="text" id="name" name="name" required class="field" placeholder="Your name" />
+                <i class="fas fa-user field-icon" aria-hidden="true"></i>
+              </div>
+            </div>
+            <div>
+              <label for="email" class="block text-sm text-gray-400 mb-2">Email</label>
+              <div class="relative">
+                <input type="email" id="email" name="email" required class="field" placeholder="you@example.com" />
+                <i class="fas fa-envelope field-icon" aria-hidden="true"></i>
+              </div>
+            </div>
+          </div>
+          <div class="flex-1 flex flex-col">
+            <label for="message" class="block text-sm text-gray-400 mb-2">Message</label>
+            <div class="relative flex-1">
+              <textarea id="message" name="message" rows="5" required class="field resize-none h-full" placeholder="What’s on your mind?"></textarea>
+              <i class="fas fa-comment-dots field-icon" aria-hidden="true"></i>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary w-full text-white py-3 rounded-xl font-semibold disabled:opacity-70 disabled:cursor-wait">
+            Send
+          </button>
+          <p id="form-status" class="text-center text-sm hidden"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-gray-800 py-8">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="text-gray-400 text-sm">&copy; 2026 Ihsan Maulana</p>
+      <div class="flex gap-5">
+        <a href="https://github.com/ihsan2554" target="_blank" rel="noopener" class="text-gray-400 hover:text-accent transition-colors">
+          <i class="fab fa-github text-lg"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/ihsan25" target="_blank" rel="noopener" class="text-gray-400 hover:text-accent transition-colors">
+          <i class="fab fa-linkedin text-lg"></i>
+        </a>
+        <a href="#contact" class="text-gray-400 hover:text-accent transition-colors" aria-label="Contact">
+          <i class="fas fa-envelope text-lg"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  // Kartu gantungan: berayun, bisa digeser ke samping dan ditarik ke bawah
+  (function () {
+    const card = document.getElementById('idcard');
+    if (!card) return;
+
+    // Atur rasa gerakan di sini (k = kekuatan pegas, c = redaman)
+    const MAX_ANGLE = 40;             // batas geser ke samping (derajat)
+    const MAX_PULL = 55;              // batas tarik (px): ujung tali tetap di balik navbar
+    const DRAG = { k: 300, c: 34 };   // saat digeser: responsif tanpa memantul
+    const SWING = { k: 10, c: 1.5 };  // ayunan bebas
+    const BOUNCE = { k: 120, c: 12 }; // pantulan tali setelah ditarik
+    const STEP = 1 / 240;             // langkah fisika tetap, sama di 60/120/144 Hz
+
+    let angle = 14, speed = 0, pull = 0, pullSpeed = 0;
+    let prevAngle = angle, prevPull = pull;
+    let toAngle = 0, toPull = 0, push = 0, time = 0, acc = 0;
+    let grab = null, last = null, frame = 0;
+
+    const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+    // batas lembut: makin dekat ujung makin berat, tidak mentok tiba-tiba
+    const soft = (v, max) => max * Math.tanh(v / max);
+    const unsoft = (v, max) => max * Math.atanh(clamp(v / max, -0.99, 0.99));
+    const pointerAngle = (e, r) =>
+      -Math.atan2(e.clientX - (r.left + r.width / 2), Math.max(e.clientY - r.top, 1)) * 180 / Math.PI;
+
+    card.addEventListener('pointerenter', e => {
+      // senggolan lembut, hanya saat kartu sedang tenang
+      if (grab !== null || Math.abs(speed) >= 6) return;
+      const r = card.getBoundingClientRect();
+      push = e.clientX < r.left + r.width / 2 ? -70 : 70;
+    });
+    card.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      const rect = card.parentElement.getBoundingClientRect();
+      grab = {
+        rect,
+        angle: unsoft(angle, MAX_ANGLE) - pointerAngle(e, rect),
+        y: e.clientY - unsoft(Math.max(pull, 0), MAX_PULL),
+      };
+      toAngle = angle;
+      toPull = Math.max(pull, 0);
+      push = 0;
+      card.setPointerCapture(e.pointerId);
+      card.classList.add('dragging');
+    });
+    card.addEventListener('pointermove', e => {
+      if (grab === null) return;
+      toAngle = soft(pointerAngle(e, grab.rect) + grab.angle, MAX_ANGLE);
+      toPull = soft(Math.max(e.clientY - grab.y, 0), MAX_PULL);
+    });
+    const release = () => {
+      if (grab === null) return;
+      grab = null;
+      speed = clamp(speed, -100, 100); // lemparan tidak terlalu liar
+      card.classList.remove('dragging');
+    };
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(type =>
+      card.addEventListener(type, release));
+
+    function step(dt) {
+      time += dt;
+      prevAngle = angle;
+      prevPull = pull;
+      // digeser maupun dilepas sama-sama pakai pegas, jadi kecepatannya nyambung tanpa sentakan
+      const a = grab ? DRAG : SWING;
+      const p = grab ? DRAG : BOUNCE;
+      const target = grab ? toAngle : Math.sin(time / 1.1) * 2.2;
+      speed += ((target - angle) * a.k - speed * a.c + push) * dt;
+      angle += speed * dt;
+      pullSpeed += (((grab ? toPull : 0) - pull) * p.k - pullSpeed * p.c) * dt;
+      pull += pullSpeed * dt;
+      push *= Math.exp(-dt * 7);
+    }
+
+    function render(a, p) {
+      card.style.transform = `translate3d(0, ${p.toFixed(3)}px, 0) rotate(${a.toFixed(3)}deg)`;
+    }
+
+    function tick(now) {
+      if (last !== null) acc += clamp((now - last) / 1000, 0, 0.05);
+      last = now;
+      while (acc >= STEP) { step(STEP); acc -= STEP; }
+      // interpolasi antar langkah supaya tidak ada getaran halus
+      const t = acc / STEP;
+      render(prevAngle + (angle - prevAngle) * t, prevPull + (pull - prevPull) * t);
+      frame = requestAnimationFrame(tick);
+    }
+
+    // animasi berhenti saat kartu di luar layar, supaya scroll tetap ringan
+    function run(on) {
+      if (on && !frame) {
+        last = null;
+        frame = requestAnimationFrame(tick);
+      } else if (!on && frame) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      }
+    }
+
+    render(angle, pull);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(list => run(list[list.length - 1].isIntersecting))
+        .observe(card.parentElement);
+    } else {
+      run(true);
+    }
+  })();
+  </script>
+  <script>
+  // Form kontak: kirim pesan ke email lewat FormSubmit
+  (function () {
+    const form = document.getElementById('contact-form');
+    if (!form) return;
+
+    // Setelah aktivasi, email di URL ini boleh diganti kode acak dari FormSubmit
+    const ENDPOINT = 'https://formsubmit.co/ajax/ihsanmaulana2580@gmail.com';
+    const button = form.querySelector('button[type="submit"]');
+    const status = document.getElementById('form-status');
+    const show = (text, color) => {
+      status.textContent = text;
+      status.className = 'text-center text-sm ' + color;
+    };
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      e.stopImmediatePropagation(); // supaya handler form di main.js tidak ikut mengirim
+      if (button.disabled || !form.reportValidity()) return;
+
+      const data = Object.fromEntries(new FormData(form));
+      if (data.botcheck) return; // jebakan spam
+      data._subject = 'Pesan baru dari portofolio';
+      data._replyto = data.email;
+
+      button.disabled = true;
+      button.textContent = 'Sending...';
+      status.classList.add('hidden');
+      try {
+        const res = await fetch(ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(data),
+        });
+        const result = await res.json();
+        if (/activat/i.test(result.message) && String(result.success) !== 'true') {
+          show('This form is not activated yet. The owner needs to check their email.', 'text-yellow-400');
+        } else if (!res.ok || String(result.success) !== 'true') {
+          throw new Error(result.message);
+        } else {
+          form.reset();
+          show('Message sent. Thank you!', 'text-accent');
+        }
+      } catch (err) {
+        console.error(err);
+        show('Failed to send. Please email me at ihsanmaulana2580@gmail.com', 'text-red-400');
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Send';
+      }
+    }, true);
+  })();
+  </script>
+  <script src="assets/main.js"></script>
+</body>
+</html>
