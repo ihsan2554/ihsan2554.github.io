@@ -565,6 +565,45 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.07);
       background: rgba(10, 15, 26, 0.45);
     }
+    /* Section Projects */
+    .proj-card {
+      position: relative;
+      background-image: radial-gradient(ellipse 60% 45% at 100% 0%, rgba(16, 185, 129, 0.08), transparent 70%);
+    }
+    .proj-frame {
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 0.75rem;
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+      background: #0c1222;
+      transition: border-color 0.3s ease;
+    }
+    .proj-frame .project-shot { margin-bottom: 0; border: 0; border-radius: 0; }
+    .proj-card:hover .proj-frame { border-color: rgba(16, 185, 129, 0.4); }
+    .proj-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.5rem 0.875rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      background: rgba(10, 15, 26, 0.7);
+    }
+    .proj-url {
+      min-width: 0;
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      padding: 0.2rem 0.65rem;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.04);
+      font: 400 11px 'JetBrains Mono', monospace;
+      color: #9ca3af;
+    }
+    /* Seluruh kartu bisa diklik lewat link "View on GitHub" */
+    .proj-card .project-link::after { content: ''; position: absolute; inset: 0; border-radius: 1rem; }
+    .proj-card .project-link:focus-visible { outline: none; }
+    .proj-card .project-link:focus-visible::after { outline: 2px solid #10b981; outline-offset: 2px; }
   </style>
 </head>
 <body class="bg-surface text-gray-100 antialiased">
@@ -991,10 +1030,16 @@
         <p class="text-gray-400 mt-4">Personal, thesis and internship projects.</p>
       </div>
 
-      <article class="project-card bg-card featured-card rounded-2xl p-5 card-hover reveal mb-6">
+      <article class="project-card proj-card bg-card featured-card rounded-2xl p-5 card-hover reveal mb-6">
         <div class="grid md:grid-cols-5 gap-6 items-center">
-          <div class="project-shot md:col-span-3" style="margin-bottom:0">
-            <img src="https://raw.githubusercontent.com/ihsan2554/clientflow-project-management/main/client/public/n2.png" alt="ClientFlow dashboard" loading="lazy" />
+          <div class="proj-frame md:col-span-3" style="margin-bottom:0">
+            <div class="proj-bar" aria-hidden="true">
+              <span class="about-dots"><i></i><i></i><i></i></span>
+              <span class="proj-url">github.com/ihsan2554/clientflow-project-management</span>
+            </div>
+            <div class="project-shot">
+              <img src="https://raw.githubusercontent.com/ihsan2554/clientflow-project-management/main/client/public/n2.png" alt="ClientFlow dashboard" loading="lazy" />
+            </div>
           </div>
           <div class="md:col-span-2 flex flex-col">
             <div class="flex items-center justify-between gap-3 mb-3">
@@ -1029,9 +1074,15 @@
 
       <div class="grid md:grid-cols-2 gap-6">
 
-        <article class="project-card bg-card featured-card rounded-2xl p-5 card-hover reveal">
-          <div class="project-shot">
-            <img src="https://raw.githubusercontent.com/ihsan2554/mart-management-system/main/frontend/public/k2.png" alt="Mart Management System dashboard" loading="lazy" />
+        <article class="project-card proj-card bg-card featured-card rounded-2xl p-5 card-hover reveal">
+          <div class="proj-frame">
+            <div class="proj-bar" aria-hidden="true">
+              <span class="about-dots"><i></i><i></i><i></i></span>
+              <span class="proj-url">github.com/ihsan2554/mart-management-system</span>
+            </div>
+            <div class="project-shot">
+              <img src="https://raw.githubusercontent.com/ihsan2554/mart-management-system/main/frontend/public/k2.png" alt="Mart Management System dashboard" loading="lazy" />
+            </div>
           </div>
           <div class="flex items-center justify-between gap-3 mb-3">
             <div class="flex items-center gap-3 min-w-0">
@@ -1057,9 +1108,15 @@
           </a>
         </article>
 
-        <article class="project-card bg-card featured-card rounded-2xl p-5 card-hover reveal">
-          <div class="project-shot">
-            <img src="https://raw.githubusercontent.com/ihsan2554/cofee-shop-management/main/uploaded_img/k1.png" alt="Online Cafe Shop home page" loading="lazy" />
+        <article class="project-card proj-card bg-card featured-card rounded-2xl p-5 card-hover reveal">
+          <div class="proj-frame">
+            <div class="proj-bar" aria-hidden="true">
+              <span class="about-dots"><i></i><i></i><i></i></span>
+              <span class="proj-url">github.com/ihsan2554/cofee-shop-management</span>
+            </div>
+            <div class="project-shot">
+              <img src="https://raw.githubusercontent.com/ihsan2554/cofee-shop-management/main/uploaded_img/k1.png" alt="Online Cafe Shop home page" loading="lazy" />
+            </div>
           </div>
           <div class="flex items-center justify-between gap-3 mb-3">
             <div class="flex items-center gap-3 min-w-0">
@@ -1085,9 +1142,15 @@
           </a>
         </article>
 
-        <article class="project-card bg-card featured-card rounded-2xl p-5 card-hover reveal">
-          <div class="project-shot">
-            <img src="https://raw.githubusercontent.com/ihsan2554/student-satisfaction/main/ss/ss2.png" alt="Student Satisfaction Monitoring System dashboard" loading="lazy" />
+        <article class="project-card proj-card bg-card featured-card rounded-2xl p-5 card-hover reveal">
+          <div class="proj-frame">
+            <div class="proj-bar" aria-hidden="true">
+              <span class="about-dots"><i></i><i></i><i></i></span>
+              <span class="proj-url">github.com/ihsan2554/student-satisfaction</span>
+            </div>
+            <div class="project-shot">
+              <img src="https://raw.githubusercontent.com/ihsan2554/student-satisfaction/main/ss/ss2.png" alt="Student Satisfaction Monitoring System dashboard" loading="lazy" />
+            </div>
           </div>
           <div class="flex items-center justify-between gap-3 mb-3">
             <div class="flex items-center gap-3 min-w-0">
@@ -1113,9 +1176,15 @@
           </a>
         </article>
 
-        <article class="project-card bg-card featured-card rounded-2xl p-5 card-hover reveal">
-          <div class="project-shot">
-            <img src="https://raw.githubusercontent.com/ihsan2554/production-management/main/ss/n1.jpg" alt="Production Management System dashboard" loading="lazy" />
+        <article class="project-card proj-card bg-card featured-card rounded-2xl p-5 card-hover reveal">
+          <div class="proj-frame">
+            <div class="proj-bar" aria-hidden="true">
+              <span class="about-dots"><i></i><i></i><i></i></span>
+              <span class="proj-url">github.com/ihsan2554/production-management</span>
+            </div>
+            <div class="project-shot">
+              <img src="https://raw.githubusercontent.com/ihsan2554/production-management/main/ss/n1.jpg" alt="Production Management System dashboard" loading="lazy" />
+            </div>
           </div>
           <div class="flex items-center justify-between gap-3 mb-3">
             <div class="flex items-center gap-3 min-w-0">
