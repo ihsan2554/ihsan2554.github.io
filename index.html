@@ -332,6 +332,55 @@
       color: #9ca3af;
     }
 
+    /* Kartu realistis: tali anyaman, kait logam, plastik mengilap */
+    .lanyard-strap {
+      width: 34px; height: 76px;
+      background:
+        repeating-linear-gradient(45deg, rgba(255,255,255,.07) 0 1px, transparent 1px 3px),
+        repeating-linear-gradient(-45deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px),
+        linear-gradient(90deg, #043f30, #059669 30%, #047857 70%, #043f30);
+      border: 0;
+      box-shadow: inset 3px 0 0 #065f46, inset -3px 0 0 #065f46,
+        inset 4px 0 0 rgba(209,250,229,.35), inset -4px 0 0 rgba(209,250,229,.35);
+    }
+    @media (min-width: 768px) { .lanyard-strap { height: 176px; } }
+    .lanyard-clip {
+      width: 12px; height: 52px; margin-bottom: -24px; border-radius: 4px 4px 8px 8px;
+      background: linear-gradient(90deg, #4b5563, #f9fafb 40%, #9ca3af 65%, #374151);
+    }
+    .lanyard-clip::before { /* penjepit tali */
+      top: -4px; left: -13px; width: 38px; height: 15px; border-radius: 3px;
+      background: linear-gradient(180deg, #f9fafb, #9ca3af 45%, #4b5563 80%, #d1d5db);
+      box-shadow: 0 3px 5px rgba(0,0,0,.45);
+    }
+    .lanyard-clip::after { /* cincin putar */
+      content: ''; position: absolute; left: -5px; top: 13px;
+      width: 14px; height: 10px; border: 4px solid #cbd5e1; border-bottom-color: #64748b;
+      border-radius: 50%; box-shadow: 0 2px 4px rgba(0,0,0,.5);
+    }
+    .idcard {
+      position: relative; border-width: 1px;
+      border-color: rgba(167,243,208,.28);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.08), inset 0 0 0 4px rgba(255,255,255,.02),
+        1px 1px 0 #1f3b3a, 2px 3px 0 #0f2426, 3px 5px 0 #081416,
+        0 34px 55px -16px rgba(0,0,0,.8), 0 0 40px -12px rgba(16,185,129,.22);
+    }
+    .idcard-slot { height: 11px; background: #05080f; border-color: #4b5563;
+      box-shadow: inset 0 2px 4px #000, 0 1px 0 rgba(255,255,255,.12); }
+    .idcard-photo { box-shadow: 0 0 0 1px rgba(16,185,129,.35), 0 8px 18px -8px #000; }
+    .idcard-code {
+      height: 22px; margin-top: 10px; opacity: .55;
+      background: repeating-linear-gradient(90deg, #e5e7eb 0 2px, transparent 2px 4px,
+        #e5e7eb 4px 5px, transparent 5px 9px, #e5e7eb 9px 12px, transparent 12px 14px);
+    }
+    .idcard-glare { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
+    .idcard-glare::before {
+      content: ''; position: absolute; inset: 0 -60%; transform: translateX(var(--x, 0));
+      background: linear-gradient(115deg, transparent 38%, rgba(255,255,255,.04) 47%,
+        rgba(167,243,208,.02) 53%, transparent 62%);
+    }
+
     /* Popup sertifikat */
     .cert-modal {
       position: fixed;
@@ -508,22 +557,12 @@
       border: 1px solid rgba(75, 85, 99, 0.35);
       background: rgba(10, 15, 26, 0.55);
     }
-    .edu-period { display: flex; align-items: center; }
-    .edu-dot {
-      width: 12px;
-      height: 12px;
-      flex-shrink: 0;
-      border-radius: 9999px;
-      background: #10b981;
-      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.18);
-    }
-    .edu-dot--end { background: #06b6d4; box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.18); }
-    .edu-line {
-      flex: 1;
-      height: 2px;
-      margin: 0 4px;
-      border-radius: 9999px;
-      background: linear-gradient(90deg, #10b981, #06b6d4);
+    .edu-date {
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      background: rgba(16, 185, 129, 0.06);
+      border-radius: 0.75rem;
+      padding: 0.75rem;
+      text-align: center;
     }
     .edu-chip {
       font-size: 0.75rem;
@@ -604,6 +643,18 @@
     .proj-card .project-link::after { content: ''; position: absolute; inset: 0; border-radius: 1rem; }
     .proj-card .project-link:focus-visible { outline: none; }
     .proj-card .project-link:focus-visible::after { outline: 2px solid #10b981; outline-offset: 2px; }
+
+    /* Footer: warna disamakan dengan header */
+    .site-footer { position: relative; }
+    .site-footer::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: -1px;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, #10b981, #06b6d4, #3b82f6);
+    }
   </style>
 </head>
 <body class="bg-surface text-gray-100 antialiased">
@@ -685,6 +736,7 @@
           <div class="lanyard-clip" aria-hidden="true"></div>
           <div class="idcard">
             <div class="idcard-slot"></div>
+            <div class="idcard-glare" aria-hidden="true"></div>
             <div class="flex justify-between mb-3 text-xs font-mono">
               <span class="text-accent">Portfolio</span>
               <span class="text-gray-400">2026</span>
@@ -700,6 +752,7 @@
               <span><i class="fas fa-location-dot text-accent"></i> Bogor, ID</span>
               <span><i class="fab fa-github text-accent"></i> ihsan2554</span>
             </div>
+            <div class="idcard-code" aria-hidden="true"></div>
           </div>
         </div>
       </div>
@@ -826,15 +879,14 @@
                 <i class="fas fa-location-dot text-accent text-xs" aria-hidden="true"></i> Bogor, Indonesia
               </p>
             </div>
-            <div class="mt-auto" role="group" aria-label="Sep 2022 - Jul 2026">
-              <div class="edu-period" aria-hidden="true">
-                <span class="edu-dot"></span>
-                <span class="edu-line"></span>
-                <span class="edu-dot edu-dot--end"></span>
+            <div class="mt-auto grid grid-cols-2 gap-3">
+              <div class="edu-date">
+                <span class="block text-xs text-gray-400 mb-1">Started</span>
+                <span class="block font-mono text-sm text-accent">Sep 2022</span>
               </div>
-              <div class="flex justify-between font-mono text-sm text-accent mt-3" aria-hidden="true">
-                <span>Sep 2022</span>
-                <span>Jul 2026</span>
+              <div class="edu-date">
+                <span class="block text-xs text-gray-400 mb-1">Graduated</span>
+                <span class="block font-mono text-sm text-accent">Jul 2026</span>
               </div>
             </div>
           </div>
@@ -908,6 +960,7 @@
           <div class="p-5 md:p-6 flex flex-wrap gap-2.5">
             <span class="skill-pill border border-accent/30 rounded-full px-4 py-2 text-sm text-gray-200 inline-flex items-center gap-2"><i class="fab fa-php text-indigo-400"></i> PHP</span>
             <span class="skill-pill border border-accent/30 rounded-full px-4 py-2 text-sm text-gray-200 inline-flex items-center gap-2"><i class="fas fa-fire text-orange-500"></i> CodeIgniter</span>
+            <span class="skill-pill border border-accent/30 rounded-full px-4 py-2 text-sm text-gray-200 inline-flex items-center gap-2"><i class="fab fa-laravel text-red-500"></i> Laravel</span>
             <span class="skill-pill border border-accent/30 rounded-full px-4 py-2 text-sm text-gray-200 inline-flex items-center gap-2"><i class="fab fa-python text-yellow-300"></i> Python</span>
             <span class="skill-pill border border-accent/30 rounded-full px-4 py-2 text-sm text-gray-200 inline-flex items-center gap-2"><i class="fab fa-node-js text-green-500"></i> Node.js</span>
             <span class="skill-pill border border-accent/30 rounded-full px-4 py-2 text-sm text-gray-200 inline-flex items-center gap-2"><i class="fas fa-plug text-teal-300"></i> REST APIs</span>
@@ -1430,9 +1483,9 @@
             Interested in Web Developer roles. Send a message or find me here.
           </p>
           <div class="flex flex-col gap-3 my-auto">
-            <a href="mailto:ihsanmaulana2580@gmail.com" class="contact-row">
+            <a href="#contact" class="contact-row" data-mail>
               <span class="contact-icon"><i class="fas fa-envelope"></i></span>
-              <span class="min-w-0"><span class="block text-xs text-gray-400">Email</span><span class="block text-sm text-gray-200 break-all">ihsanmaulana2580@gmail.com</span></span>
+              <span class="min-w-0"><span class="block text-xs text-gray-400">Email</span><span class="block text-sm text-gray-200 break-all" data-mail-text>Email me</span></span>
               <i class="fas fa-arrow-right text-xs text-accent ml-auto"></i>
             </a>
             <a href="https://github.com/ihsan2554" target="_blank" rel="noopener" class="contact-row">
@@ -1487,7 +1540,7 @@
   </section>
 
   <!-- Footer -->
-  <footer class="border-t border-gray-800 py-8">
+  <footer class="site-footer bg-surface border-t border-gray-800/50 py-8">
     <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
       <p class="text-gray-400 text-sm">&copy; 2026 Ihsan Maulana</p>
       <div class="flex gap-5">
@@ -1579,7 +1632,14 @@
       push *= Math.exp(-dt * 7);
     }
 
+    const face = card.querySelector('.idcard');
+    const glare = card.querySelector('.idcard-glare');
+
     function render(a, p) {
+      // miring 3D tipis dan kilau plastik mengikuti ayunan
+      const tilt = clamp(a * 0.3 + speed * 0.05, -12, 12);
+      face.style.transform = `perspective(900px) rotateY(${tilt.toFixed(2)}deg)`;
+      glare.style.setProperty('--x', `${(-a * 1.2).toFixed(2)}%`);
       card.style.transform = `translate3d(0, ${p.toFixed(3)}px, 0) rotate(${a.toFixed(3)}deg)`;
     }
 
@@ -1611,59 +1671,6 @@
     } else {
       run(true);
     }
-  })();
-  </script>
-  <script>
-  // Form kontak: kirim pesan ke email lewat FormSubmit
-  (function () {
-    const form = document.getElementById('contact-form');
-    if (!form) return;
-
-    // Setelah aktivasi, email di URL ini boleh diganti kode acak dari FormSubmit
-    const ENDPOINT = 'https://formsubmit.co/ajax/ihsanmaulana2580@gmail.com';
-    const button = form.querySelector('button[type="submit"]');
-    const status = document.getElementById('form-status');
-    const show = (text, color) => {
-      status.textContent = text;
-      status.className = 'text-center text-sm ' + color;
-    };
-
-    form.addEventListener('submit', async e => {
-      e.preventDefault();
-      e.stopImmediatePropagation(); // supaya handler form di main.js tidak ikut mengirim
-      if (button.disabled || !form.reportValidity()) return;
-
-      const data = Object.fromEntries(new FormData(form));
-      if (data.botcheck) return; // jebakan spam
-      data._subject = 'Pesan baru dari portofolio';
-      data._replyto = data.email;
-
-      button.disabled = true;
-      button.textContent = 'Sending...';
-      status.classList.add('hidden');
-      try {
-        const res = await fetch(ENDPOINT, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(data),
-        });
-        const result = await res.json();
-        if (/activat/i.test(result.message) && String(result.success) !== 'true') {
-          show('This form is not activated yet. The owner needs to check their email.', 'text-yellow-400');
-        } else if (!res.ok || String(result.success) !== 'true') {
-          throw new Error(result.message);
-        } else {
-          form.reset();
-          show('Message sent. Thank you!', 'text-accent');
-        }
-      } catch (err) {
-        console.error(err);
-        show('Failed to send. Please email me at ihsanmaulana2580@gmail.com', 'text-red-400');
-      } finally {
-        button.disabled = false;
-        button.textContent = 'Send';
-      }
-    }, true);
   })();
   </script>
   <script src="assets/main.js"></script>
