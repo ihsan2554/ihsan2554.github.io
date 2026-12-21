@@ -1,18 +1,17 @@
 
-# Data Entry & Data Analyst Portfolio
+# Web Developer Portfolio
 
-A personal portfolio website showcasing my projects, skills, and experience in Data Entry and Data Analysis.
+A personal portfolio website showcasing my web development projects, technical skills, education, and professional experience.
 
 ## Features
 
-- Single-page responsive portfolio
+- Responsive portfolio website
 - About Me section
-- Skills and tools showcase
-- Featured projects
+- Education and skills
+- Web development projects
+- Work experience
 - Contact information
-- Dark theme design
 - GitHub Pages deployment
-- Built with HTML, CSS, JavaScript, and Tailwind CSS
 
 ## Skills
 
