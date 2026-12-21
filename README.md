@@ -1,124 +1,52 @@
+# Ihsan Maulana | Web Developer Portfolio
 
-# Web Developer Portfolio
-
-A personal portfolio website showcasing my web development projects, technical skills, education, and professional experience.
-
-## Features
-
-- Responsive portfolio website
-- About Me section
-- Education and skills
-- Web development projects
-- Work experience
-- Contact information
-- GitHub Pages deployment
+Personal portfolio website of Ihsan Maulana, a Computer Science graduate from Universitas Pakuan, Bogor. It presents my skills, education, internship experience, projects, certificates, and contact details.
 
 ## Skills
 
-- Microsoft Excel
-- Google Sheets
-- Python
-- SQL & MySQL
-- Data Entry
-- Data Cleaning
-- Data Organization
-- Data Validation
-- Data Analysis
-- Data Visualization
+- **Frontend:** HTML, CSS, JavaScript, jQuery, React, Chart.js
+- **Backend & Data:** PHP (CodeIgniter, Laravel), Python, Node.js, REST APIs, JSON, MySQL
+- **Tools & Design:** Git, GitHub, Figma, Balsamiq
 
 ## Featured Projects
 
-### 1. PDF to Excel Data Entry
-- PDF data extraction
-- Data entry and organization
-- Spreadsheet formatting
-- Data validation
+| Project | Description | Tech |
+|---|---|---|
+| [ClientFlow](https://github.com/ihsan2554/clientflow-project-management) | Client, project, task, and invoice management | React, Express, MySQL |
+| [Mart Management System](https://github.com/ihsan2554/mart-management-system) | Cashier, stock, purchasing, and reports | React, PHP, MySQL |
+| [Online Cafe Shop](https://github.com/ihsan2554/cofee-shop-management) | Online ordering and admin management | PHP, MySQL, JavaScript |
+| [Student Satisfaction](https://github.com/ihsan2554/student-satisfaction) | Thesis: facility satisfaction monitoring with Random Forest | CodeIgniter 3, MySQL |
+| [Production Management](https://github.com/ihsan2554/production-management) | Internship case study, extended from an open-source system | CodeIgniter 3, MySQL, Chart.js |
 
-### 2. Student Satisfaction Data Analysis
-- Data preprocessing
-- Data cleaning
-- Random Forest classification
-- Model evaluation
-- Data visualization
+## Built With
 
-## Technologies
+HTML, Tailwind CSS, vanilla JavaScript, and GitHub Pages.
 
-- HTML
-- CSS
-- JavaScript
-- Tailwind CSS
-- GitHub Pages
-
-## Quick Start
-
-Clone the repository:
-
-```bash
-git clone https://github.com/YOUR-USERNAME/YOUR-USERNAME.github.io.git
-```
-
-Navigate to the project folder:
-
-```bash
-cd YOUR-USERNAME.github.io
-```
-
-## Local Preview
-
-Run a local server:
+## Run Locally
 
 ```bash
 python -m http.server 8080
 ```
 
-Open your browser:
-
-```text
-http://localhost:8080
-```
-
-## Customization
-
-Edit `index.html` to update:
-
-- Personal information
-- About Me
-- Skills
-- Projects
-- Contact details
-
-Update project screenshots and links with your own portfolio materials.
+Then open `http://localhost:8080`.
 
 ## Deployment
 
-This portfolio is hosted for free using GitHub Pages.
-
-1. Push the project to GitHub.
-2. Open **Settings → Pages**.
-3. Select **GitHub Actions** or deploy from the `main` branch.
-4. Publish your website.
-
-Website URL:
-
-```text
-https://YOUR-USERNAME.github.io
-```
+Set **Settings → Pages → Source** to **GitHub Actions**, then push to the `main` branch.
 
 ## Project Structure
 
 ```text
 .
+├── .github/workflows/deploy-pages.yml
+├── assets/main.js
+├── images/
 ├── index.html
-├── assets/
-│   ├── main.js
-│   └── site.config.example.js
-├── .github/
-│   └── workflows/
-│       └── deploy-pages.yml
 ├── .nojekyll
-└── LICENSE
+├── LICENSE
+└── README.md
 ```
 
-## License
+## Credits & License
 
-MIT License.
+Based on the portfolio template by [Abdelrahman Fouda](https://github.com/AbdoFoda/AbdoFoda.github.io), released under the [MIT License](LICENSE).
