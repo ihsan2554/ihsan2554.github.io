@@ -3,8 +3,6 @@ const mobileMenu = document.getElementById('mobile-menu');
 const navLinks = document.querySelectorAll('a.nav-link');
 const sections = ['home', 'about', 'education', 'skills', 'experience', 'projects', 'certificates', 'contact'].map(id => document.getElementById(id));
 
-const CONTACT_EMAIL = '__CONTACT_EMAIL__';
-
 menuBtn.addEventListener('click', () => {
   mobileMenu.classList.toggle('hidden');
   const icon = menuBtn.querySelector('i');
@@ -52,68 +50,62 @@ const revealObserver = new IntersectionObserver(
 
 document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-const form = document.getElementById('contact-form');
-const formStatus = document.getElementById('form-status');
-const submitBtn = form.querySelector('button[type="submit"]');
+// ---------- Email & form kontak ----------
+(function () {
+  // Email dirakit saat halaman jalan, supaya tidak tertulis utuh di kode
+  const EMAIL = ['ihsanmaulana2580', 'gmail.com'].join('@');
+  // Tempel kode acak dari FormSubmit di sini. Kalau masih kosong, form memakai email.
+  const FORMSUBMIT_ID = '';
+  const ENDPOINT = 'https://formsubmit.co/ajax/' + (FORMSUBMIT_ID || EMAIL);
 
-function setFormStatus(message, type) {
-  formStatus.textContent = message;
-  formStatus.className = 'text-center text-sm mt-2';
-  formStatus.classList.add(type === 'error' ? 'text-red-400' : 'text-accent');
-  formStatus.classList.remove('hidden');
-}
+  document.querySelectorAll('[data-mail]').forEach(el => { el.href = 'mailto:' + EMAIL; });
+  document.querySelectorAll('[data-mail-text]').forEach(el => { el.textContent = EMAIL; });
 
-form.addEventListener('submit', async e => {
-  e.preventDefault();
+  const form = document.getElementById('contact-form');
+  if (!form) return;
+  const button = form.querySelector('button[type="submit"]');
+  const status = document.getElementById('form-status');
+  const show = (text, color) => {
+    status.textContent = text;
+    status.className = 'text-center text-sm ' + color;
+  };
 
-  if (!CONTACT_EMAIL.includes('@')) {
-    setFormStatus('Contact form is not set up.', 'error');
-    return;
-  }
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (button.disabled || !form.reportValidity()) return;
 
-  const name = document.getElementById('name').value.trim();
-  const email = document.getElementById('email').value.trim();
-  const message = document.getElementById('message').value.trim();
-  const botcheck = document.getElementById('botcheck');
+    const data = Object.fromEntries(new FormData(form));
+    if (data.botcheck) return; // jebakan spam
+    data._subject = 'Pesan baru dari portofolio';
+    data._replyto = data.email;
 
-  if (botcheck.checked) return;
-
-  submitBtn.disabled = true;
-  submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending…';
-  formStatus.classList.add('hidden');
-
-  try {
-    const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(CONTACT_EMAIL)}`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-      },
-      body: JSON.stringify({
-        name,
-        email,
-        message,
-        _subject: `Portfolio message from ${name}`,
-        _template: 'table',
-        _captcha: 'false',
-      }),
-    });
-
-    const data = await response.json();
-
-    if (!response.ok || !data.success) {
-      throw new Error(data.message || 'Failed to send message');
+    button.disabled = true;
+    button.textContent = 'Sending...';
+    status.classList.add('hidden');
+    try {
+      const res = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(data),
+      });
+      const result = await res.json();
+      if (/activat/i.test(result.message) && String(result.success) !== 'true') {
+        show('This form is not activated yet. The owner needs to check their email.', 'text-yellow-400');
+      } else if (!res.ok || String(result.success) !== 'true') {
+        throw new Error(result.message);
+      } else {
+        form.reset();
+        show('Message sent. Thank you!', 'text-accent');
+      }
+    } catch (err) {
+      console.error(err);
+      show('Failed to send. Please email me at ' + EMAIL, 'text-red-400');
+    } finally {
+      button.disabled = false;
+      button.textContent = 'Send';
     }
-
-    form.reset();
-    setFormStatus('Sent.', 'success');
-  } catch (err) {
-    setFormStatus('Failed to send. Try again.', 'error');
-  } finally {
-    submitBtn.disabled = false;
-    submitBtn.textContent = 'Send';
-  }
-});
+  });
+})();
 
 // ---------- Popup gambar sertifikat ----------
 (function () {
