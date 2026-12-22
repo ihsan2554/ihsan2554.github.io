@@ -569,6 +569,8 @@
       box-shadow: 0 10px 22px -12px rgba(16, 185, 129, 0.45);
     }
     .skill-tile:hover i { scale: 1.15; }
+    .skill-tile img { width: 1.75rem; height: 1.75rem; transition: scale 0.25s ease; }
+    .skill-tile:hover img { scale: 1.15; }
     .skill-tile--row { flex-direction: row; justify-content: flex-start; gap: 0.75rem; padding: 0.875rem; text-align: left; }
     .skill-tile--row i { width: 1.75rem; flex-shrink: 0; text-align: center; font-size: 1.25rem; }
     /* Section Experience */
@@ -1006,6 +1008,24 @@
             <div class="skill-tile skill-tile--row"><i class="fas fa-handshake text-sky-400" aria-hidden="true"></i><span>Teamwork</span></div>
             <div class="skill-tile skill-tile--row"><i class="fas fa-clock text-amber-400" aria-hidden="true"></i><span>Time Management</span></div>
             <div class="skill-tile skill-tile--row"><i class="fas fa-bolt text-yellow-300" aria-hidden="true"></i><span>Quick Learner</span></div>
+          </div>
+        </article>
+
+        <!-- AI tools -->
+        <article class="skill-card featured-card bg-card rounded-2xl overflow-hidden card-hover reveal md:col-span-2">
+          <div class="skill-head">
+            <div class="w-10 h-10 shrink-0 rounded-lg bg-accent/10 flex items-center justify-center">
+              <i class="fas fa-robot text-accent"></i>
+            </div>
+            <h3 class="text-lg font-bold">AI Tools</h3>
+            <span class="ml-auto shrink-0 text-xs font-semibold text-accent bg-accent/10 border border-accent/20 px-2.5 py-1 rounded-full">5 tools</span>
+          </div>
+          <div class="p-5 md:p-6 grid grid-cols-2 sm:grid-cols-5 gap-3">
+            <div class="skill-tile"><img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/openai.svg" alt="" loading="lazy" draggable="false" class="invert" /><span>ChatGPT</span></div>
+            <div class="skill-tile"><img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/claude-color.svg" alt="" loading="lazy" draggable="false" /><span>Claude</span></div>
+            <div class="skill-tile"><img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/gemini-color.svg" alt="" loading="lazy" draggable="false" /><span>Gemini</span></div>
+            <div class="skill-tile"><img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/grok.svg" alt="" loading="lazy" draggable="false" class="invert" /><span>Grok</span></div>
+            <div class="skill-tile col-span-2 sm:col-span-1"><img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/deepseek-color.svg" alt="" loading="lazy" draggable="false" /><span>DeepSeek</span></div>
           </div>
         </article>
 
