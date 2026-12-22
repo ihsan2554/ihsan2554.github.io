@@ -625,6 +625,10 @@
     .proj-card .project-link:focus-visible { outline: none; }
     .proj-card .project-link:focus-visible::after { outline: 2px solid #10b981; outline-offset: 2px; }
 
+    /* Perbaikan tampilan HP: kartu tidak boleh melebarkan halaman */
+    .grid > * { min-width: 0; }
+    .stat-card .font-mono { white-space: nowrap; }
+
     /* Footer: warna disamakan dengan header */
     .site-footer { position: relative; }
     .site-footer::before {
