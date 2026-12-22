@@ -105,15 +105,6 @@
       box-shadow: 0 8px 25px rgba(16, 185, 129, 0.25);
     }
 
-    .skill-pill {
-      transition: all 0.25s ease;
-    }
-    .skill-pill:hover {
-      transform: translateY(-3px);
-      border-color: rgba(16, 185, 129, 0.5);
-      background: rgba(16, 185, 129, 0.08);
-    }
-
     /* Latar seragam: satu grid di body + cahaya lembut di tiap section */
     section { position: relative; isolation: isolate; }
     section::before {
@@ -126,7 +117,6 @@
         radial-gradient(ellipse 45% 40% at 10% 30%, rgba(16,185,129,0.035), transparent 70%),
         radial-gradient(ellipse 45% 40% at 90% 70%, rgba(6,182,212,0.035), transparent 70%);
     }
-    .skill-pill { background: rgba(17, 24, 39, 0.75); }
 
     /* Transisi saat scroll: memakai translate agar efek hover tetap jalan */
     .reveal {
@@ -266,26 +256,6 @@
     @media (min-width: 768px) {
       .lanyard-strap { height: 190px; -webkit-mask-image: none; mask-image: none; }
     }
-    .lanyard-clip {
-      position: relative;
-      z-index: 1;
-      width: 16px;
-      height: 34px;
-      margin-bottom: -20px;
-      border-radius: 3px 3px 9px 9px;
-      background: linear-gradient(90deg, #6b7280, #f3f4f6 45%, #6b7280);
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
-    }
-    .lanyard-clip::before {
-      content: '';
-      position: absolute;
-      top: -2px;
-      left: -10px;
-      width: 36px;
-      height: 9px;
-      border-radius: 3px;
-      background: linear-gradient(180deg, #e5e7eb, #6b7280);
-    }
     .idcard {
       width: 260px;
       padding: 14px 16px 16px;
@@ -344,20 +314,6 @@
         inset 4px 0 0 rgba(209,250,229,.35), inset -4px 0 0 rgba(209,250,229,.35);
     }
     @media (min-width: 768px) { .lanyard-strap { height: 176px; } }
-    .lanyard-clip {
-      width: 12px; height: 52px; margin-bottom: -24px; border-radius: 4px 4px 8px 8px;
-      background: linear-gradient(90deg, #4b5563, #f9fafb 40%, #9ca3af 65%, #374151);
-    }
-    .lanyard-clip::before { /* penjepit tali */
-      top: -4px; left: -13px; width: 38px; height: 15px; border-radius: 3px;
-      background: linear-gradient(180deg, #f9fafb, #9ca3af 45%, #4b5563 80%, #d1d5db);
-      box-shadow: 0 3px 5px rgba(0,0,0,.45);
-    }
-    .lanyard-clip::after { /* cincin putar */
-      content: ''; position: absolute; left: -5px; top: 13px;
-      width: 14px; height: 10px; border: 4px solid #cbd5e1; border-bottom-color: #64748b;
-      border-radius: 50%; box-shadow: 0 2px 4px rgba(0,0,0,.5);
-    }
     .idcard {
       position: relative; border-width: 1px;
       border-color: rgba(167,243,208,.28);
@@ -379,6 +335,19 @@
       content: ''; position: absolute; inset: 0 -60%; transform: translateX(var(--x, 0));
       background: linear-gradient(115deg, transparent 38%, rgba(255,255,255,.04) 47%,
         rgba(167,243,208,.02) 53%, transparent 62%);
+    }
+
+    /* Detail realistis: tali ganda bentuk V, kait logam, sarung plastik */
+    .lanyard-strap { position: relative; width: 30px; transform: rotate(6deg); transform-origin: 50% 100%; }
+    .lanyard-strap--back { position: absolute; top: 0; left: calc(50% - 15px); transform: rotate(-6deg); filter: brightness(.6); }
+    .lanyard-hook { position: relative; z-index: 2; flex-shrink: 0; width: 44px; height: 62px; margin: -10px 0 -22px; filter: drop-shadow(2px 1px 2px rgba(0,0,0,.55)); }
+    /* tali diteruskan sampai di atas layar, ujungnya tidak terlihat saat digeser atau ditarik */
+    @media (min-width: 768px) { .lanyard-strap { height: calc(240px + clamp(130px, 50vh - 199px, 260px)); margin-top: -240px; } }
+    .idcard { transform-origin: 50% 20px; will-change: transform; }
+    .idcard::before {
+      content: ''; position: absolute; inset: -7px; border-radius: 24px; pointer-events: none;
+      border: 1px solid rgba(255,255,255,.16);
+      background: linear-gradient(135deg, rgba(255,255,255,.09), transparent 22% 78%, rgba(255,255,255,.05));
     }
 
     /* Popup sertifikat */
@@ -463,37 +432,10 @@
       background: rgba(16, 185, 129, 0.1);
       color: #10b981;
     }
-    .field {
-      display: block;
-      width: 100%;
-      padding: 0.75rem 1rem 0.75rem 2.75rem;
-      border-radius: 0.75rem;
-      border: 1px solid #374151;
-      background: rgba(10, 15, 26, 0.7);
-      color: #f3f4f6;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-    .field::placeholder { color: #6b7280; }
-    .field:hover { border-color: #4b5563; }
-    .field:focus { outline: none; border-color: #10b981; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15); }
-    .field-icon {
-      position: absolute;
-      left: 1rem;
-      top: 1.1rem;
-      font-size: 0.875rem;
-      color: #6b7280;
-      pointer-events: none;
-      transition: color 0.25s ease;
-    }
-    .field:focus ~ .field-icon { color: #10b981; }
-    /* ikon dibuat lewat CSS karena main.js mengganti isi tombol saat mengirim */
-    #contact-form button[type="submit"]:not(:disabled)::after {
-      content: '\f1d8';
-      font-family: 'Font Awesome 6 Free';
-      font-weight: 900;
-      margin-left: 0.6rem;
-    }
-
+    .contact-card .contact-icon { transition: background 0.25s ease, color 0.25s ease; }
+    .contact-card a.contact-row:hover .contact-icon { background: linear-gradient(135deg, #10b981, #06b6d4); color: #0a0f1a; }
+    .contact-card a.contact-row > .fa-arrow-right { transition: translate 0.25s ease; }
+    .contact-card a.contact-row:hover > .fa-arrow-right { translate: 4px 0; }
     /* Kartu sertifikat: seluruh kartu bisa diklik lewat link "View certificate" */
     .cert-card { position: relative; }
     .cert-shot { aspect-ratio: 1500 / 844; }
@@ -565,12 +507,12 @@
       text-align: center;
     }
     .edu-chip {
-      font-size: 0.75rem;
-      color: #d1d5db;
+      font-size: 0.875rem;
+      color: #e5e7eb;
       background: rgba(31, 41, 55, 0.7);
       border: 1px solid rgba(75, 85, 99, 0.5);
       border-radius: 0.375rem;
-      padding: 0.25rem 0.625rem;
+      padding: 0.375rem 0.75rem;
       transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
     }
     .edu-chip:hover {
@@ -590,8 +532,45 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.07);
       background: rgba(10, 15, 26, 0.45);
     }
-    .skill-card .skill-pill { background: rgba(10, 15, 26, 0.6); }
-    .skill-card .skill-pill:hover { background: rgba(16, 185, 129, 0.08); }
+    .skill-card { position: relative; }
+    .skill-card::before { /* garis gradasi muncul saat kartu disorot */
+      content: '';
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 2px;
+      background: linear-gradient(90deg, #10b981, #06b6d4, #3b82f6);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.45s cubic-bezier(.22,1,.36,1);
+    }
+    .skill-card:hover::before { transform: scaleX(1); }
+    .skill-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.625rem;
+      min-width: 0;
+      padding: 1rem 0.375rem;
+      border-radius: 0.875rem;
+      border: 1px solid rgba(75, 85, 99, 0.35);
+      background: rgba(10, 15, 26, 0.6);
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-align: center;
+      color: #d1d5db;
+      transition: translate 0.25s ease, border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .skill-tile i { font-size: 1.75rem; line-height: 1; transition: scale 0.25s ease; }
+    .skill-tile:hover {
+      translate: 0 -4px;
+      border-color: rgba(16, 185, 129, 0.5);
+      background: rgba(16, 185, 129, 0.08);
+      box-shadow: 0 10px 22px -12px rgba(16, 185, 129, 0.45);
+    }
+    .skill-tile:hover i { scale: 1.15; }
+    .skill-tile--row { flex-direction: row; justify-content: flex-start; gap: 0.75rem; padding: 0.875rem; text-align: left; }
+    .skill-tile--row i { width: 1.75rem; flex-shrink: 0; text-align: center; font-size: 1.25rem; }
     /* Section Experience */
     .exp-card {
       background-image: radial-gradient(ellipse 60% 45% at 100% 0%, rgba(16, 185, 129, 0.08), transparent 70%);
@@ -696,7 +675,7 @@
 
   <!-- Hero -->
   <section id="home" class="relative overflow-hidden min-h-screen flex items-center pt-20">
-    <div class="max-w-6xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-12 items-center md:self-stretch">
+    <div class="max-w-6xl mx-auto px-6 pt-20 pb-16 grid md:grid-cols-2 gap-12 items-center md:self-stretch">
       <div class="reveal">
         <p class="text-accent font-mono text-sm mb-4 tracking-wider uppercase">Bogor · Web</p>
         <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-4">
@@ -732,8 +711,33 @@
 
       <div class="lanyard reveal md:self-start md:-mt-40">
         <div id="idcard" class="lanyard-swing">
+          <div class="lanyard-strap lanyard-strap--back" aria-hidden="true"></div>
           <div class="lanyard-strap" aria-hidden="true"><span>IHSAN MAULANA • WEB DEVELOPER</span></div>
-          <div class="lanyard-clip" aria-hidden="true"></div>
+          <svg class="lanyard-hook" viewBox="0 0 44 62" aria-hidden="true">
+            <defs>
+              <linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="6" y1="0" x2="38" y2="0">
+                <stop offset="0" stop-color="#3f4652"/><stop offset=".3" stop-color="#e5e7eb"/><stop offset=".45" stop-color="#fff"/><stop offset=".65" stop-color="#8b929e"/><stop offset=".85" stop-color="#d1d5db"/><stop offset="1" stop-color="#374151"/>
+              </linearGradient>
+              <linearGradient id="hole" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#05080f" stop-opacity="0"/><stop offset="1" stop-color="#05080f"/>
+              </linearGradient>
+            </defs>
+            <!-- pengait: bagian bawah terpotong, seolah masuk ke lubang kartu -->
+            <g fill="none" stroke="url(#metal)" stroke-linecap="round">
+              <path d="M22 32c6 0 9 6 9 15v9c0 12-18 12-18 0v-9c0-9 3-15 9-15z" stroke-width="4.5"/>
+              <path d="M17 37l-4 14" stroke-width="2.5"/>
+              <path d="M17 14v4c0 7 10 7 10 0v-4" stroke-width="3"/>
+            </g>
+            <path d="M29 40q1.500 4 1.500 9v7" fill="none" stroke="#fff" opacity=".7"/>
+            <circle cx="13" cy="44" r="2.5" fill="url(#metal)" stroke="#374151" stroke-width=".6"/>
+            <rect x="9" y="54" width="26" height="8" fill="url(#hole)"/>
+            <rect x="17" y="24" width="10" height="10" rx="3" fill="url(#metal)" stroke="#374151" stroke-width=".6"/>
+            <ellipse cx="22" cy="24" rx="7" ry="2.5" fill="url(#metal)" stroke="#374151" stroke-width=".6"/>
+            <path d="M5 2h34v10q0 6-7 6H12q-7 0-7-6z" fill="url(#metal)" stroke="#2b313b" stroke-width=".8"/>
+            <path d="M5 6h34" stroke="#374151"/>
+            <path d="M6 3.500h32M10 16h24" stroke="#fff" stroke-width=".8" opacity=".7"/>
+            <g fill="#4b5563" stroke="#f3f4f6" stroke-width=".8"><circle cx="13" cy="11" r="2"/><circle cx="31" cy="11" r="2"/></g>
+          </svg>
           <div class="idcard">
             <div class="idcard-slot"></div>
             <div class="idcard-glare" aria-hidden="true"></div>
@@ -760,9 +764,9 @@
   </section>
 
   <!-- About -->
-  <section id="about" class="py-16">
+  <section id="about" class="py-12 md:py-16">
     <div class="max-w-6xl mx-auto px-6">
-      <div class="text-center mb-10 reveal">
+      <div class="text-center mb-8 md:mb-10 reveal">
         <h2 class="text-3xl md:text-4xl font-bold mb-4">About <span class="gradient-text">Me</span></h2>
         <div class="w-20 h-1 bg-gradient-to-r from-accent to-accent2 mx-auto rounded-full"></div>
       </div>
@@ -848,9 +852,9 @@
   </section>
 
   <!-- Education -->
-  <section id="education" class="py-16">
+  <section id="education" class="py-12 md:py-16">
     <div class="max-w-6xl mx-auto px-6">
-      <div class="text-center mb-10 reveal">
+      <div class="text-center mb-8 md:mb-10 reveal">
         <h2 class="text-3xl md:text-4xl font-bold mb-4">My <span class="gradient-text">Education</span></h2>
         <div class="w-20 h-1 bg-gradient-to-r from-accent to-accent2 mx-auto rounded-full"></div>
         <p class="text-gray-400 mt-4 max-w-2xl mx-auto">My academic background.</p>
@@ -860,12 +864,12 @@
       <article class="edu-card bg-card featured-card rounded-2xl overflow-hidden card-hover reveal">
         <div class="edu-head">
           <div class="flex items-center gap-3 min-w-0">
-            <div class="w-10 h-10 shrink-0 rounded-lg bg-accent/10 flex items-center justify-center">
-              <i class="fas fa-graduation-cap text-accent"></i>
+            <div class="w-11 h-11 shrink-0 rounded-lg bg-accent/10 flex items-center justify-center">
+              <i class="fas fa-graduation-cap text-accent text-lg"></i>
             </div>
-            <h3 class="text-lg font-bold">Bachelor of Science in Computer Science</h3>
+            <h3 class="text-xl font-bold leading-snug">Bachelor of Science in Computer Science</h3>
           </div>
-          <span class="shrink-0 inline-flex items-center gap-1.5 text-xs font-semibold text-accent bg-accent/10 border border-accent/20 px-2.5 py-1 rounded-full">
+          <span class="shrink-0 inline-flex items-center gap-1.5 text-sm font-semibold text-accent bg-accent/10 border border-accent/20 px-3 py-1.5 rounded-full">
             <i class="fas fa-award"></i> GPA 3.35 / 4.00
           </span>
         </div>
@@ -874,36 +878,36 @@
           <!-- Kampus dan periode -->
           <div class="edu-side rounded-xl p-5 flex flex-col gap-5">
             <div>
-              <p class="text-accent text-sm font-medium">Universitas Pakuan Bogor</p>
-              <p class="text-gray-400 text-sm mt-1.5 flex items-center gap-2">
-                <i class="fas fa-location-dot text-accent text-xs" aria-hidden="true"></i> Bogor, Indonesia
+              <p class="text-accent text-lg font-semibold leading-snug">Universitas Pakuan Bogor</p>
+              <p class="text-gray-400 text-base mt-1.5 flex items-center gap-2">
+                <i class="fas fa-location-dot text-accent text-sm" aria-hidden="true"></i> Bogor, Indonesia
               </p>
             </div>
             <div class="mt-auto grid grid-cols-2 gap-3">
               <div class="edu-date">
-                <span class="block text-xs text-gray-400 mb-1">Started</span>
-                <span class="block font-mono text-sm text-accent">Sep 2022</span>
+                <span class="block text-sm text-gray-400 mb-1">Started</span>
+                <span class="block font-mono text-base font-medium text-accent">Sep 2022</span>
               </div>
               <div class="edu-date">
-                <span class="block text-xs text-gray-400 mb-1">Graduated</span>
-                <span class="block font-mono text-sm text-accent">Jul 2026</span>
+                <span class="block text-sm text-gray-400 mb-1">Graduated</span>
+                <span class="block font-mono text-base font-medium text-accent">Jul 2026</span>
               </div>
             </div>
           </div>
 
           <!-- Deskripsi, pencapaian, dan mata kuliah -->
           <div class="md:col-span-2 flex flex-col">
-            <p class="text-gray-400 text-sm mb-4 leading-relaxed">
-              Focused on web development throughout my studies, covering the design and development of web applications as well as database management.
+            <p class="text-gray-400 text-base mb-4 leading-relaxed">
+              Focused on <span class="about-hl">web development</span> throughout my studies, covering the design and development of <span class="about-hl">web applications</span> as well as <span class="about-hl">database management</span>.
             </p>
-            <ul class="text-gray-400 text-sm space-y-2.5 mb-5 leading-relaxed">
+            <ul class="text-gray-400 text-base space-y-3 mb-5 leading-relaxed">
               <li class="flex items-start gap-3">
-                <span class="mt-0.5 w-5 h-5 shrink-0 rounded-full bg-accent/10 text-accent text-[10px] flex items-center justify-center" aria-hidden="true"><i class="fas fa-check"></i></span>
-                Built web applications using HTML, CSS, JavaScript and PHP
+                <span class="mt-[3px] w-5 h-5 shrink-0 rounded-full bg-accent/10 text-accent text-[10px] flex items-center justify-center" aria-hidden="true"><i class="fas fa-check"></i></span>
+                <span>Built web applications using <span class="about-hl">HTML, CSS, JavaScript and PHP</span></span>
               </li>
               <li class="flex items-start gap-3">
-                <span class="mt-0.5 w-5 h-5 shrink-0 rounded-full bg-accent/10 text-accent text-[10px] flex items-center justify-center" aria-hidden="true"><i class="fas fa-check"></i></span>
-                Managed databases with MySQL
+                <span class="mt-[3px] w-5 h-5 shrink-0 rounded-full bg-accent/10 text-accent text-[10px] flex items-center justify-center" aria-hidden="true"><i class="fas fa-check"></i></span>
+                <span>Managed databases with <span class="about-hl">MySQL</span></span>
               </li>
             </ul>
             <div class="mt-auto pt-5 border-t border-white/[0.07] flex flex-wrap gap-2">
@@ -922,9 +926,9 @@
   </section>
 
   <!-- Skills -->
-  <section id="skills" class="py-16">
+  <section id="skills" class="py-12 md:py-16">
     <div class="max-w-6xl mx-auto px-6">
-      <div class="text-center mb-10 reveal">
+      <div class="text-center mb-8 md:mb-10 reveal">
         <h2 class="text-3xl md:text-4xl font-bold mb-4">Skills & <span class="gradient-text">Tools</span></h2>
         <div class="w-20 h-1 bg-gradient-to-r from-accent to-accent2 mx-auto rounded-full"></div>
       </div>
@@ -938,14 +942,15 @@
               <i class="fas fa-laptop-code text-accent"></i>
             </div>
             <h3 class="text-lg font-bold">Frontend</h3>
+            <span class="ml-auto shrink-0 text-xs font-semibold text-accent bg-accent/10 border border-accent/20 px-2.5 py-1 rounded-full">6 skills</span>
           </div>
-          <div class="p-5 md:p-6 flex flex-wrap gap-2.5">
-            <span class="skill-pill border border-accent/30 rounded-full px-4 py-2 text-sm text-gray-200 inline-flex items-center gap-2"><i class="fab fa-html5 text-orange-500"></i> HTML</span>
-            <span class="skill-pill border border-accent/30 rounded-full px-4 py-2 text-sm text-gray-200 inline-flex items-center gap-2"><i class="fab fa-css3-alt text-blue-400"></i> CSS</span>
-            <span class="skill-pill border border-accent/30 rounded-full px-4 py-2 text-sm text-gray-200 inline-flex items-center gap-2"><i class="fab fa-js text-yellow-400"></i> JavaScript</span>
-            <span class="skill-pill border border-accent/30 rounded-full px-4 py-2 text-sm text-gray-200 inline-flex items-center gap-2"><i class="fas fa-code text-sky-400"></i> jQuery</span>
-            <span class="skill-pill border border-accent/30 rounded-full px-4 py-2 text-sm text-gray-200 inline-flex items-center gap-2"><i class="fab fa-react text-cyan-400"></i> React</span>
-            <span class="skill-pill border border-accent/30 rounded-full px-4 py-2 text-sm text-gray-200 inline-flex items-center gap-2"><i class="fas fa-chart-line text-pink-400"></i> Chart.js</span>
+          <div class="p-5 md:p-6 grid grid-cols-3 gap-3">
+            <div class="skill-tile"><i class="fab fa-html5 text-orange-500" aria-hidden="true"></i><span>HTML</span></div>
+            <div class="skill-tile"><i class="fab fa-css3-alt text-blue-400" aria-hidden="true"></i><span>CSS</span></div>
+            <div class="skill-tile"><i class="fab fa-js text-yellow-400" aria-hidden="true"></i><span>JavaScript</span></div>
+            <div class="skill-tile"><i class="fas fa-code text-sky-400" aria-hidden="true"></i><span>jQuery</span></div>
+            <div class="skill-tile"><i class="fab fa-react text-cyan-400" aria-hidden="true"></i><span>React</span></div>
+            <div class="skill-tile"><i class="fas fa-chart-line text-pink-400" aria-hidden="true"></i><span>Chart.js</span></div>
           </div>
         </article>
 
@@ -956,16 +961,17 @@
               <i class="fas fa-server text-accent"></i>
             </div>
             <h3 class="text-lg font-bold">Backend &amp; Data</h3>
+            <span class="ml-auto shrink-0 text-xs font-semibold text-accent bg-accent/10 border border-accent/20 px-2.5 py-1 rounded-full">8 skills</span>
           </div>
-          <div class="p-5 md:p-6 flex flex-wrap gap-2.5">
-            <span class="skill-pill border border-accent/30 rounded-full px-4 py-2 text-sm text-gray-200 inline-flex items-center gap-2"><i class="fab fa-php text-indigo-400"></i> PHP</span>
-            <span class="skill-pill border border-accent/30 rounded-full px-4 py-2 text-sm text-gray-200 inline-flex items-center gap-2"><i class="fas fa-fire text-orange-500"></i> CodeIgniter</span>
-            <span class="skill-pill border border-accent/30 rounded-full px-4 py-2 text-sm text-gray-200 inline-flex items-center gap-2"><i class="fab fa-laravel text-red-500"></i> Laravel</span>
-            <span class="skill-pill border border-accent/30 rounded-full px-4 py-2 text-sm text-gray-200 inline-flex items-center gap-2"><i class="fab fa-python text-yellow-300"></i> Python</span>
-            <span class="skill-pill border border-accent/30 rounded-full px-4 py-2 text-sm text-gray-200 inline-flex items-center gap-2"><i class="fab fa-node-js text-green-500"></i> Node.js</span>
-            <span class="skill-pill border border-accent/30 rounded-full px-4 py-2 text-sm text-gray-200 inline-flex items-center gap-2"><i class="fas fa-plug text-teal-300"></i> REST APIs</span>
-            <span class="skill-pill border border-accent/30 rounded-full px-4 py-2 text-sm text-gray-200 inline-flex items-center gap-2"><i class="fas fa-file-code text-gray-400"></i> JSON</span>
-            <span class="skill-pill border border-accent/30 rounded-full px-4 py-2 text-sm text-gray-200 inline-flex items-center gap-2"><i class="fas fa-database text-cyan-400"></i> MySQL</span>
+          <div class="p-5 md:p-6 grid grid-cols-3 lg:grid-cols-4 gap-3">
+            <div class="skill-tile"><i class="fab fa-php text-indigo-400" aria-hidden="true"></i><span>PHP</span></div>
+            <div class="skill-tile"><i class="fas fa-fire text-orange-500" aria-hidden="true"></i><span>CodeIgniter</span></div>
+            <div class="skill-tile"><i class="fab fa-laravel text-red-500" aria-hidden="true"></i><span>Laravel</span></div>
+            <div class="skill-tile"><i class="fab fa-python text-yellow-300" aria-hidden="true"></i><span>Python</span></div>
+            <div class="skill-tile"><i class="fab fa-node-js text-green-500" aria-hidden="true"></i><span>Node.js</span></div>
+            <div class="skill-tile"><i class="fas fa-plug text-teal-300" aria-hidden="true"></i><span>REST APIs</span></div>
+            <div class="skill-tile"><i class="fas fa-file-code text-gray-400" aria-hidden="true"></i><span>JSON</span></div>
+            <div class="skill-tile"><i class="fas fa-database text-cyan-400" aria-hidden="true"></i><span>MySQL</span></div>
           </div>
         </article>
 
@@ -976,12 +982,13 @@
               <i class="fas fa-screwdriver-wrench text-accent"></i>
             </div>
             <h3 class="text-lg font-bold">Tools &amp; Design</h3>
+            <span class="ml-auto shrink-0 text-xs font-semibold text-accent bg-accent/10 border border-accent/20 px-2.5 py-1 rounded-full">4 tools</span>
           </div>
-          <div class="p-5 md:p-6 flex flex-wrap gap-2.5">
-            <span class="skill-pill border border-accent/30 rounded-full px-4 py-2 text-sm text-gray-200 inline-flex items-center gap-2"><i class="fab fa-git-alt text-orange-400"></i> Git</span>
-            <span class="skill-pill border border-accent/30 rounded-full px-4 py-2 text-sm text-gray-200 inline-flex items-center gap-2"><i class="fab fa-github text-gray-300"></i> GitHub</span>
-            <span class="skill-pill border border-accent/30 rounded-full px-4 py-2 text-sm text-gray-200 inline-flex items-center gap-2"><i class="fab fa-figma text-purple-400"></i> Figma</span>
-            <span class="skill-pill border border-accent/30 rounded-full px-4 py-2 text-sm text-gray-200 inline-flex items-center gap-2"><i class="fas fa-pen-ruler text-red-400"></i> Balsamiq</span>
+          <div class="p-5 md:p-6 grid grid-cols-2 gap-3">
+            <div class="skill-tile skill-tile--row"><i class="fab fa-git-alt text-orange-400" aria-hidden="true"></i><span>Git</span></div>
+            <div class="skill-tile skill-tile--row"><i class="fab fa-github text-gray-300" aria-hidden="true"></i><span>GitHub</span></div>
+            <div class="skill-tile skill-tile--row"><i class="fab fa-figma text-purple-400" aria-hidden="true"></i><span>Figma</span></div>
+            <div class="skill-tile skill-tile--row"><i class="fas fa-pen-ruler text-red-400" aria-hidden="true"></i><span>Balsamiq</span></div>
           </div>
         </article>
 
@@ -992,12 +999,13 @@
               <i class="fas fa-people-group text-accent"></i>
             </div>
             <h3 class="text-lg font-bold">Soft skills</h3>
+            <span class="ml-auto shrink-0 text-xs font-semibold text-accent bg-accent/10 border border-accent/20 px-2.5 py-1 rounded-full">4 skills</span>
           </div>
-          <div class="p-5 md:p-6 flex flex-wrap gap-2.5">
-            <span class="skill-pill border border-accent/30 rounded-full px-4 py-2 text-sm text-gray-200 inline-flex items-center gap-2"><i class="fas fa-puzzle-piece text-emerald-400"></i> Problem Solving</span>
-            <span class="skill-pill border border-accent/30 rounded-full px-4 py-2 text-sm text-gray-200 inline-flex items-center gap-2"><i class="fas fa-handshake text-sky-400"></i> Teamwork</span>
-            <span class="skill-pill border border-accent/30 rounded-full px-4 py-2 text-sm text-gray-200 inline-flex items-center gap-2"><i class="fas fa-clock text-amber-400"></i> Time Management</span>
-            <span class="skill-pill border border-accent/30 rounded-full px-4 py-2 text-sm text-gray-200 inline-flex items-center gap-2"><i class="fas fa-bolt text-yellow-300"></i> Quick Learner</span>
+          <div class="p-5 md:p-6 grid grid-cols-2 gap-3">
+            <div class="skill-tile skill-tile--row"><i class="fas fa-puzzle-piece text-emerald-400" aria-hidden="true"></i><span>Problem Solving</span></div>
+            <div class="skill-tile skill-tile--row"><i class="fas fa-handshake text-sky-400" aria-hidden="true"></i><span>Teamwork</span></div>
+            <div class="skill-tile skill-tile--row"><i class="fas fa-clock text-amber-400" aria-hidden="true"></i><span>Time Management</span></div>
+            <div class="skill-tile skill-tile--row"><i class="fas fa-bolt text-yellow-300" aria-hidden="true"></i><span>Quick Learner</span></div>
           </div>
         </article>
 
@@ -1006,9 +1014,9 @@
   </section>
 
   <!-- Experience -->
-  <section id="experience" class="py-16">
+  <section id="experience" class="py-12 md:py-16">
     <div class="max-w-4xl mx-auto px-6">
-      <div class="text-center mb-10 reveal">
+      <div class="text-center mb-8 md:mb-10 reveal">
         <h2 class="text-3xl md:text-4xl font-bold mb-4">Work <span class="gradient-text">Experience</span></h2>
         <div class="w-20 h-1 bg-gradient-to-r from-accent to-accent2 mx-auto rounded-full"></div>
         <p class="text-gray-400 mt-4 max-w-2xl mx-auto">My internship experience.</p>
@@ -1075,9 +1083,9 @@
   </section>
 
   <!-- Projects -->
-  <section id="projects" class="py-16">
+  <section id="projects" class="py-12 md:py-16">
     <div class="max-w-6xl mx-auto px-6">
-      <div class="text-center mb-10 reveal">
+      <div class="text-center mb-8 md:mb-10 reveal">
         <h2 class="text-3xl md:text-4xl font-bold mb-4">Featured <span class="gradient-text">Projects</span></h2>
         <div class="w-20 h-1 bg-gradient-to-r from-accent to-accent2 mx-auto rounded-full"></div>
         <p class="text-gray-400 mt-4">Personal, thesis and internship projects.</p>
@@ -1267,9 +1275,9 @@
   </section>
 
   <!-- Certificates -->
-  <section id="certificates" class="py-16">
+  <section id="certificates" class="py-12 md:py-16">
     <div class="max-w-6xl mx-auto px-6">
-      <div class="text-center mb-10 reveal">
+      <div class="text-center mb-8 md:mb-10 reveal">
         <h2 class="text-3xl md:text-4xl font-bold mb-4">My <span class="gradient-text">Certificates</span></h2>
         <div class="w-20 h-1 bg-gradient-to-r from-accent to-accent2 mx-auto rounded-full"></div>
         <p class="text-gray-400 mt-4 max-w-2xl mx-auto">Skill certifications I have earned through MySkill.</p>
@@ -1468,74 +1476,63 @@
   </div>
 
   <!-- Contact -->
-  <section id="contact" class="py-16">
+  <section id="contact" class="py-12 md:py-16">
     <div class="max-w-5xl mx-auto px-6">
-      <div class="text-center mb-10 reveal">
+      <div class="text-center mb-8 md:mb-10 reveal">
         <h2 class="text-3xl md:text-4xl font-bold mb-4">Get In <span class="gradient-text">Touch</span></h2>
         <div class="w-20 h-1 bg-gradient-to-r from-accent to-accent2 mx-auto rounded-full"></div>
         <p class="text-gray-400 mt-4">Send a message.</p>
       </div>
 
-      <div class="grid md:grid-cols-5 gap-6">
-        <div class="md:col-span-2 bg-card hero-glow featured-card rounded-2xl p-6 reveal flex flex-col">
-          <h3 class="text-xl font-bold mb-2">Let’s <span class="gradient-text">connect</span></h3>
-          <p class="text-gray-400 text-sm leading-relaxed mb-6">
-            Interested in Web Developer roles. Send a message or find me here.
-          </p>
-          <div class="flex flex-col gap-3 my-auto">
-            <a href="#contact" class="contact-row" data-mail>
-              <span class="contact-icon"><i class="fas fa-envelope"></i></span>
-              <span class="min-w-0"><span class="block text-xs text-gray-400">Email</span><span class="block text-sm text-gray-200 break-all" data-mail-text>Email me</span></span>
-              <i class="fas fa-arrow-right text-xs text-accent ml-auto"></i>
-            </a>
-            <a href="https://github.com/ihsan2554" target="_blank" rel="noopener" class="contact-row">
-              <span class="contact-icon"><i class="fab fa-github"></i></span>
-              <span><span class="block text-xs text-gray-400">GitHub</span><span class="block text-sm text-gray-200">ihsan2554</span></span>
-              <i class="fas fa-arrow-right text-xs text-accent ml-auto"></i>
-            </a>
-            <a href="https://www.linkedin.com/in/ihsan25" target="_blank" rel="noopener" class="contact-row">
-              <span class="contact-icon"><i class="fab fa-linkedin-in"></i></span>
-              <span><span class="block text-xs text-gray-400">LinkedIn</span><span class="block text-sm text-gray-200">ihsan25</span></span>
-              <i class="fas fa-arrow-right text-xs text-accent ml-auto"></i>
-            </a>
-            <div class="contact-row">
-              <span class="contact-icon"><i class="fas fa-location-dot"></i></span>
-              <span><span class="block text-xs text-gray-400">Location</span><span class="block text-sm text-gray-200">Bogor, Indonesia</span></span>
-            </div>
-          </div>
+      <article class="contact-card about-card featured-card bg-card rounded-2xl overflow-hidden card-hover reveal">
+        <div class="about-bar">
+          <span class="about-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="font-mono text-xs text-gray-400">~/contact</span>
+          <span class="ml-auto inline-flex items-center gap-2 text-xs font-medium text-accent bg-accent/10 border border-accent/20 px-2.5 py-1 rounded-full">
+            <span class="relative flex h-2 w-2" aria-hidden="true">
+              <span class="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-60"></span>
+              <span class="relative inline-flex h-2 w-2 rounded-full bg-accent"></span>
+            </span>
+            Interested in Web Developer roles
+          </span>
         </div>
 
-        <form id="contact-form" class="md:col-span-3 bg-card featured-card rounded-2xl p-6 reveal flex flex-col gap-4" novalidate>
-          <input type="checkbox" name="botcheck" id="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
-          <div class="grid sm:grid-cols-2 gap-4">
-            <div>
-              <label for="name" class="block text-sm text-gray-400 mb-2">Name</label>
-              <div class="relative">
-                <input type="text" id="name" name="name" required class="field" placeholder="Your name" />
-                <i class="fas fa-user field-icon" aria-hidden="true"></i>
-              </div>
-            </div>
-            <div>
-              <label for="email" class="block text-sm text-gray-400 mb-2">Email</label>
-              <div class="relative">
-                <input type="email" id="email" name="email" required class="field" placeholder="you@example.com" />
-                <i class="fas fa-envelope field-icon" aria-hidden="true"></i>
-              </div>
-            </div>
+        <div class="grid md:grid-cols-5">
+          <!-- Ajakan dan tombol email -->
+          <div class="md:col-span-2 p-6 md:p-8 flex flex-col items-center md:items-start justify-center text-center md:text-left border-b md:border-b-0 md:border-r border-white/[0.07]">
+            <h3 class="text-3xl font-extrabold mb-3">Let’s <span class="gradient-text">connect</span></h3>
+            <p class="text-gray-400 text-sm leading-relaxed mb-6">
+              Interested in Web Developer roles. Send a message or find me here.
+            </p>
+            <a href="#contact" data-mail class="btn-primary text-white px-6 py-3 rounded-lg font-semibold inline-flex items-center gap-2">
+              <i class="fas fa-paper-plane" aria-hidden="true"></i> Send Email
+            </a>
           </div>
-          <div class="flex-1 flex flex-col">
-            <label for="message" class="block text-sm text-gray-400 mb-2">Message</label>
-            <div class="relative flex-1">
-              <textarea id="message" name="message" rows="5" required class="field resize-none h-full" placeholder="What’s on your mind?"></textarea>
-              <i class="fas fa-comment-dots field-icon" aria-hidden="true"></i>
-            </div>
+
+          <!-- Daftar kontak -->
+          <div class="md:col-span-3 p-4 md:p-8 flex flex-col gap-3">
+          <a href="#contact" class="contact-row" data-mail>
+            <span class="contact-icon"><i class="fas fa-envelope"></i></span>
+            <span class="min-w-0"><span class="block text-xs text-gray-400">Email</span><span class="block text-[13px] sm:text-sm text-gray-200 break-all" data-mail-text>Email me</span></span>
+            <i class="fas fa-arrow-right text-xs text-accent ml-auto"></i>
+          </a>
+          <a href="https://github.com/ihsan2554" target="_blank" rel="noopener" class="contact-row">
+            <span class="contact-icon"><i class="fab fa-github"></i></span>
+            <span><span class="block text-xs text-gray-400">GitHub</span><span class="block text-sm text-gray-200">ihsan2554</span></span>
+            <i class="fas fa-arrow-right text-xs text-accent ml-auto"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/ihsan25" target="_blank" rel="noopener" class="contact-row">
+            <span class="contact-icon"><i class="fab fa-linkedin-in"></i></span>
+            <span><span class="block text-xs text-gray-400">LinkedIn</span><span class="block text-sm text-gray-200">ihsan25</span></span>
+            <i class="fas fa-arrow-right text-xs text-accent ml-auto"></i>
+          </a>
+          <div class="contact-row">
+            <span class="contact-icon"><i class="fas fa-location-dot"></i></span>
+            <span><span class="block text-xs text-gray-400">Location</span><span class="block text-sm text-gray-200">Bogor, Indonesia</span></span>
           </div>
-          <button type="submit" class="btn-primary w-full text-white py-3 rounded-xl font-semibold disabled:opacity-70 disabled:cursor-wait">
-            Send
-          </button>
-          <p id="form-status" class="text-center text-sm hidden"></p>
-        </form>
-      </div>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -1573,6 +1570,7 @@
 
     let angle = 14, speed = 0, pull = 0, pullSpeed = 0;
     let prevAngle = angle, prevPull = pull;
+    let flex = 0, flexSpeed = 0, prevFlex = 0;
     let toAngle = 0, toPull = 0, push = 0, time = 0, acc = 0;
     let grab = null, last = null, frame = 0;
 
@@ -1625,8 +1623,13 @@
       const a = grab ? DRAG : SWING;
       const p = grab ? DRAG : BOUNCE;
       const target = grab ? toAngle : Math.sin(time / 1.1) * 2.2;
-      speed += ((target - angle) * a.k - speed * a.c + push) * dt;
+      const force = (target - angle) * a.k - speed * a.c + push;
+      speed += force * dt;
       angle += speed * dt;
+      // kartu menggantung di kait: sedikit tertinggal dari tali
+      prevFlex = flex;
+      flexSpeed += (-flex * 70 - flexSpeed * 6 - force * 0.3) * dt;
+      flex = Math.max(-9, Math.min(9, flex + flexSpeed * dt));
       pullSpeed += (((grab ? toPull : 0) - pull) * p.k - pullSpeed * p.c) * dt;
       pull += pullSpeed * dt;
       push *= Math.exp(-dt * 7);
@@ -1635,10 +1638,10 @@
     const face = card.querySelector('.idcard');
     const glare = card.querySelector('.idcard-glare');
 
-    function render(a, p) {
+    function render(a, p, f = 0) {
       // miring 3D tipis dan kilau plastik mengikuti ayunan
       const tilt = clamp(a * 0.3 + speed * 0.05, -12, 12);
-      face.style.transform = `perspective(900px) rotateY(${tilt.toFixed(2)}deg)`;
+      face.style.transform = `perspective(900px) rotate(${f.toFixed(2)}deg) rotateY(${tilt.toFixed(2)}deg)`;
       glare.style.setProperty('--x', `${(-a * 1.2).toFixed(2)}%`);
       card.style.transform = `translate3d(0, ${p.toFixed(3)}px, 0) rotate(${a.toFixed(3)}deg)`;
     }
@@ -1649,7 +1652,7 @@
       while (acc >= STEP) { step(STEP); acc -= STEP; }
       // interpolasi antar langkah supaya tidak ada getaran halus
       const t = acc / STEP;
-      render(prevAngle + (angle - prevAngle) * t, prevPull + (pull - prevPull) * t);
+      render(prevAngle + (angle - prevAngle) * t, prevPull + (pull - prevPull) * t, prevFlex + (flex - prevFlex) * t);
       frame = requestAnimationFrame(tick);
     }
 
