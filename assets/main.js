@@ -55,7 +55,14 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
   // Email dirakit saat halaman jalan, supaya tidak tertulis utuh di kode
   const EMAIL = ['ihsanmaulana2580', 'gmail.com'].join('@');
 
-  document.querySelectorAll('[data-mail]').forEach(el => { el.href = 'mailto:' + EMAIL; });
+  // Tombol "Send Email" dan baris Email membuka Gmail di tab baru
+  const gmail = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(EMAIL);
+
+  document.querySelectorAll('[data-mail]').forEach(el => {
+    el.href = gmail;
+    el.target = '_blank';
+    el.rel = 'noopener';
+  });
   document.querySelectorAll('[data-mail-text]').forEach(el => { el.textContent = EMAIL; });
 })();
 
