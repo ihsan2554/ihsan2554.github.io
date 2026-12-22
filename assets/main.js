@@ -50,61 +50,13 @@ const revealObserver = new IntersectionObserver(
 
 document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-// ---------- Email & form kontak ----------
+// ---------- Email kontak ----------
 (function () {
   // Email dirakit saat halaman jalan, supaya tidak tertulis utuh di kode
   const EMAIL = ['ihsanmaulana2580', 'gmail.com'].join('@');
-  // Tempel kode acak dari FormSubmit di sini. Kalau masih kosong, form memakai email.
-  const FORMSUBMIT_ID = '';
-  const ENDPOINT = 'https://formsubmit.co/ajax/' + (FORMSUBMIT_ID || EMAIL);
 
   document.querySelectorAll('[data-mail]').forEach(el => { el.href = 'mailto:' + EMAIL; });
   document.querySelectorAll('[data-mail-text]').forEach(el => { el.textContent = EMAIL; });
-
-  const form = document.getElementById('contact-form');
-  if (!form) return;
-  const button = form.querySelector('button[type="submit"]');
-  const status = document.getElementById('form-status');
-  const show = (text, color) => {
-    status.textContent = text;
-    status.className = 'text-center text-sm ' + color;
-  };
-
-  form.addEventListener('submit', async e => {
-    e.preventDefault();
-    if (button.disabled || !form.reportValidity()) return;
-
-    const data = Object.fromEntries(new FormData(form));
-    if (data.botcheck) return; // jebakan spam
-    data._subject = 'Pesan baru dari portofolio';
-    data._replyto = data.email;
-
-    button.disabled = true;
-    button.textContent = 'Sending...';
-    status.classList.add('hidden');
-    try {
-      const res = await fetch(ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(data),
-      });
-      const result = await res.json();
-      if (/activat/i.test(result.message) && String(result.success) !== 'true') {
-        show('This form is not activated yet. The owner needs to check their email.', 'text-yellow-400');
-      } else if (!res.ok || String(result.success) !== 'true') {
-        throw new Error(result.message);
-      } else {
-        form.reset();
-        show('Message sent. Thank you!', 'text-accent');
-      }
-    } catch (err) {
-      console.error(err);
-      show('Failed to send. Please email me at ' + EMAIL, 'text-red-400');
-    } finally {
-      button.disabled = false;
-      button.textContent = 'Send';
-    }
-  });
 })();
 
 // ---------- Popup gambar sertifikat ----------
