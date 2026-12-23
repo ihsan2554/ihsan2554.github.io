@@ -642,7 +642,7 @@
     }
     /* ===== Ukuran name tag (ubah angka --tag: makin kecil angkanya, makin kecil kartunya) ===== */
     @media (min-width: 768px) {
-      #home { --tag: 0.8; } /* laptop dan HP mode "Situs desktop" */
+      #home { --tag: 0.9; } /* laptop dan HP mode "Situs desktop" */
       #home .lanyard-hook, #home .idcard { zoom: var(--tag); }
       #home .lanyard-strap {
         width: calc(30px * var(--tag));
@@ -653,10 +653,10 @@
       #home .lanyard-strap span { font-size: calc(10px * var(--tag)); }
     }
     @media (min-width: 768px) and (min-height: 900px) and (orientation: landscape) {
-      #home { --tag: 0.9; } /* monitor besar */
+      #home { --tag: 1; } /* monitor besar */
     }
     @media (min-width: 768px) and (max-height: 520px) and (orientation: landscape) {
-      #home { --tag: 0.65; } /* layar pendek, misalnya HP posisi miring */
+      #home { --tag: 0.7; } /* layar pendek, misalnya HP posisi miring */
     }
     /* ===== HP, tampilan mobile ===== */
     @media (max-width: 767px) {
@@ -665,7 +665,7 @@
       #home > .grid > .reveal:first-child { text-align: center; }
       #home > .grid > .reveal:first-child .flex { justify-content: center; }
       #home p.max-w-lg { margin-inline: auto; }
-      #home .lanyard { zoom: 0.65; } /* name tag di HP */
+      #home .lanyard { zoom: 0.72; } /* name tag di HP */
     }
     @media (max-width: 639px) {
       /* AI Tools: 3 di atas, 2 di bawah */
@@ -678,7 +678,7 @@
     @media (min-width: 768px) and (orientation: portrait) {
       #home { min-height: auto; }
       #home > .grid { padding-top: 3rem; padding-bottom: 3rem; }
-      #home .lanyard-strap { height: calc(240px + 185px); } /* posisi name tag di HP mode desktop */
+      #home .lanyard-strap { height: calc(240px + 170px); } /* posisi name tag di HP mode desktop */
       /* ClientFlow: gambar penuh di atas, teks di bawah */
       #projects article > .grid { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
       #projects article > .grid > * { grid-column: 1 / -1; }
