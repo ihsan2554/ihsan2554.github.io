@@ -670,6 +670,11 @@
     @media (min-width: 900px) and (orientation: portrait) {
       html { font-size: 19px; } /* teks tidak terlalu kecil */
     }
+    /* Tanggal pendidikan tetap satu baris di HP */
+    .edu-date { padding-inline: 0.25rem; white-space: nowrap; }
+    @media (max-width: 767px), (orientation: portrait) {
+      .edu-date .font-mono { font-size: 0.9rem; }
+    }
   </style>
 </head>
 <body class="bg-surface text-gray-100 antialiased">
@@ -912,14 +917,17 @@
 
         <div class="grid md:grid-cols-3 gap-6 p-6">
           <!-- Kampus dan periode -->
-          <div class="edu-side rounded-xl p-5 flex flex-col gap-5">
-            <div>
-              <p class="text-accent text-lg font-semibold leading-snug">Universitas Pakuan Bogor</p>
+          <div class="edu-side rounded-xl p-5 flex flex-col items-center gap-5 text-center">
+            <div class="flex-1 flex flex-col items-center justify-center">
+              <span class="w-14 h-14 mb-3 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center" aria-hidden="true">
+                <i class="fas fa-building-columns text-accent text-2xl"></i>
+              </span>
+              <p class="text-accent text-lg font-semibold leading-snug">Universitas Pakuan</p>
               <p class="text-gray-400 text-base mt-1.5 flex items-center gap-2">
                 <i class="fas fa-location-dot text-accent text-sm" aria-hidden="true"></i> Bogor, Indonesia
               </p>
             </div>
-            <div class="mt-auto grid grid-cols-2 gap-3">
+            <div class="w-full grid grid-cols-2 gap-3">
               <div class="edu-date">
                 <span class="block text-sm text-gray-400 mb-1">Started</span>
                 <span class="block font-mono text-base font-medium text-accent">Sep 2022</span>
