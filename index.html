@@ -660,6 +660,11 @@
     @media (min-width: 768px) and (orientation: portrait) {
       #home { min-height: auto; }
       #home > .grid { padding-top: 3rem; padding-bottom: 3rem; }
+      /* ClientFlow: gambar penuh di atas, teks di bawah */
+      #projects article > .grid { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+      #projects article > .grid > * { grid-column: 1 / -1; }
+      /* judul kartu muat satu baris, jadi dua kartu sejajar */
+      #projects h3 { font-size: 0.95rem; }
     }
     @media (min-width: 900px) and (orientation: portrait) {
       html { font-size: 19px; } /* teks tidak terlalu kecil */
