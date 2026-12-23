@@ -674,6 +674,11 @@
       #skills .ai-grid > :nth-child(n+4) { grid-column: span 3; }
     }
 
+    /* HP: label "Interested..." di baris kedua rata kiri, sejajar dengan titik tiga */
+    @media (max-width: 479px) {
+      .about-bar > .ml-auto { margin-left: 0; }
+    }
+
     /* ===== HP, mode "Situs desktop" (layar lebar tapi tegak) ===== */
     @media (min-width: 768px) and (orientation: portrait) {
       #home { min-height: auto; }
